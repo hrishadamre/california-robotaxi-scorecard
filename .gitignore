@@ -16,3 +16,5 @@ powerbi/*.pbix
 dbt/target/
 dbt/logs/
 dbt/dbt_packages/
+scratch/
+.venv-lab/
