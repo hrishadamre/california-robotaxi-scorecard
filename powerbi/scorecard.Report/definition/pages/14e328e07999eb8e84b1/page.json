@@ -59,27 +59,27 @@
     {
       "source": "01ee61d8d1636abf7693",
       "target": "1c0ffbccfaa5818f22f9",
-      "type": "NoFilter"
+      "type": "DataFilter"
     },
     {
       "source": "01ee61d8d1636abf7693",
       "target": "e91f90aac5b45f7d79bb",
-      "type": "NoFilter"
+      "type": "DataFilter"
     },
     {
       "source": "01ee61d8d1636abf7693",
       "target": "46e715ad7a3fdd83b6d1",
-      "type": "NoFilter"
+      "type": "DataFilter"
     },
     {
       "source": "01ee61d8d1636abf7693",
       "target": "8c31d810b88f6d50c7b6",
-      "type": "NoFilter"
+      "type": "DataFilter"
     },
     {
       "source": "01ee61d8d1636abf7693",
       "target": "2eac60bb08d16f130ca1",
-      "type": "NoFilter"
+      "type": "DataFilter"
     }
   ]
 }

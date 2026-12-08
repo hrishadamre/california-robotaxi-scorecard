@@ -148,10 +148,10 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Relative Reduction Lower"
+                "Property": "Relative Reduction Upper"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -266,13 +266,111 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "126.28571834215865D"
+                  "Value": "149.15817364362712D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "fact_benchmark.outcome"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "89.18008725414938D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Relative Reduction Upper"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.54644202265688D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Relative Reduction Lower"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114.07611852282761D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Human Benchmark Rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120.90384141055684D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Waymo Crash Rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "148.9302265431289D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Waymo Crash Count"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "193.46406597722216D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_benchmark.benchmark_version"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "94.28482130010599D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Relative Crash Reduction %"
           }
         }
       ]

@@ -73,10 +73,10 @@
                     "Entity": "test_results"
                   }
                 },
-                "Property": "result"
+                "Property": "test"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
