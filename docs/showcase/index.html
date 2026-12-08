@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>California Robotaxi Scorecard | Hrishad Amre</title>
+    <meta name="description"
+        content="Six Power BI dashboards on California robotaxi growth, service, safety and data quality.">
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            color: #182b3d;
+            font: 16px/1.6 system-ui, sans-serif
+        }
+
+        main,
+        nav {
+            max-width: 1120px;
+            margin: auto;
+            padding: 24px
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        a {
+            color: #185b99
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.4rem);
+            line-height: 1.03;
+            letter-spacing: -.045em;
+            margin: .4em 0
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 2rem
+        }
+
+        h3 {
+            margin: 0
+        }
+
+        .eyebrow {
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-weight: 700;
+            color: #185b99
+        }
+
+        .hero {
+            padding: 28px 0
+        }
+
+        .lead {
+            max-width: 760px;
+            font-size: 1.18rem;
+            color: #405368
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0
+        }
+
+        .actions a {
+            border: 1px solid #b6c5d3;
+            border-radius: 8px;
+            padding: 10px 15px;
+            background: white;
+            text-decoration: none;
+            font-weight: 650
+        }
+
+        .actions a:first-child {
+            background: #185b99;
+            color: white;
+            border-color: #185b99
+        }
+
+        .metrics,
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .metric,
+        article {
+            background: white;
+            border: 1px solid #dce3e9;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .metric {
+            padding: 20px
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 2rem;
+            color: #185b99
+        }
+
+        .gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        article img {
+            width: 100%;
+            display: block;
+            border-bottom: 1px solid #dce3e9
+        }
+
+        article div {
+            padding: 16px
+        }
+
+        article p {
+            margin: .5em 0;
+            color: #405368
+        }
+
+        footer {
+            border-top: 1px solid #dce3e9;
+            margin-top: 30px;
+            padding: 20px 0;
+            color: #526579
+        }
+
+        a:focus-visible {
+            outline: 3px solid #d95f02;
+            outline-offset: 3px
+        }
+
+        @media(max-width:650px) {
+
+            .gallery,
+            .metrics {
+                grid-template-columns: 1fr
+            }
+
+            main,
+            nav {
+                padding: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav><strong>HRISHAD AMRE / PROJECTS</strong><a
+            href="https://github.com/hrishadamre/california-robotaxi-scorecard">GitHub repository ↗</a></nav>
+    <main>
+        <section class="hero">
+            <div class="eyebrow">Independent analytics &amp; business intelligence project</div>
+            <h1>California<br>Robotaxi Scorecard</h1>
+            <p class="lead">From testing to paid rides: a reproducible analysis of Waymo operations, safety and
+                California's autonomous vehicle permit landscape.</p>
+            <p>CPUC reporting window: December 2024 – June 2026</p>
+            <div class="actions"><a href="../Power%20BI/California_Robotaxi_Scorecard.pdf">View six-page PDF</a><a
+                    href="https://github.com/hrishadamre/california-robotaxi-scorecard/releases">Power BI downloads /
+                    releases</a><a href="https://github.com/hrishadamre/california-robotaxi-scorecard">Explore source
+                    code</a><a href="../dbt/">dbt documentation</a></div>
+            <p>Browse the static report previews below. A downloadable PBIX, when listed in Releases, requires Power BI
+                Desktop on Windows for live filters.</p>
+        </section>
+        <div class="metrics">
+            <div class="metric"><strong>19.15M</strong>completed trips</div>
+            <div class="metric"><strong>~8 GB</strong>raw data processed</div>
+            <div class="metric"><strong>33</strong>dbt validation tests</div>
+        </div>
+        <h2>Explore the six dashboards</h2>
+        <div class="gallery">
+            <article><a href="../dashboard/overview.png"><img src="../dashboard/overview.png"
+                        alt="Overview Power BI dashboard; click to enlarge" loading="lazy"></a>
+                <div>
+                    <h3>Overview</h3>
+                    <p>19.15M completed trips; quarterly volume grew 2.3× from Q1 2025 to Q2 2026.</p><a
+                        href="../dashboard/overview.png">Open full-resolution dashboard</a>
+                </div>
+            </article>
+            <article><a href="../dashboard/service.png"><img src="../dashboard/service.png"
+                        alt="Service Power BI dashboard; click to enlarge" loading="lazy"></a>
+                <div>
+                    <h3>Service</h3>
+                    <p>Latest quarter: 95.0% fulfilment, 58.9% rider-mile share, 16.6 idle minutes per trip.</p><a
+                        href="../dashboard/service.png">Open full-resolution dashboard</a>
+                </div>
+            </article>
+            <article><a href="../dashboard/safety.png"><img src="../dashboard/safety.png"
+                        alt="Safety Power BI dashboard; click to enlarge" loading="lazy"></a>
+                <div>
+                    <h3>Safety</h3>
+                    <p>1,316 reported collisions across six quarters with coverage; exact Poisson intervals show
+                        uncertainty.</p><a href="../dashboard/safety.png">Open full-resolution dashboard</a>
+                </div>
+            </article>
+            <article><a href="../dashboard/human-benchmark.png"><img src="../dashboard/human-benchmark.png"
+                        alt="Human benchmark Power BI dashboard; click to enlarge" loading="lazy"></a>
+                <div>
+                    <h3>Human benchmark</h3>
+                    <p>Company-published mileage-based comparison across selected operating areas; not directly
+                        comparable with trip-based rates.</p><a href="../dashboard/human-benchmark.png">Open
+                        full-resolution dashboard</a>
+                </div>
+            </article>
+            <article><a href="../dashboard/permit-ladder.png"><img src="../dashboard/permit-ladder.png"
+                        alt="Permit landscape Power BI dashboard; click to enlarge" loading="lazy"></a>
+                <div>
+                    <h3>Permit landscape</h3>
+                    <p>25 testing-with-driver, 6 driverless testing and 3 deployment permit holders in the reference
+                        lists.</p><a href="../dashboard/permit-ladder.png">Open full-resolution dashboard</a>
+                </div>
+            </article>
+            <article><a href="../dashboard/methods.png"><img src="../dashboard/methods.png"
+                        alt="Methods Power BI dashboard; click to enlarge" loading="lazy"></a>
+                <div>
+                    <h3>Methods</h3>
+                    <p>33 dbt tests: 30 passes, 3 warnings, 0 failures. Known source gaps are disclosed.</p><a
+                        href="../dashboard/methods.png">Open full-resolution dashboard</a>
+                </div>
+            </article>
+        </div>
+        <h2>From raw data to reporting</h2>
+        <p>362 CPUC files → Python + DuckDB → 20 dbt models → 9 analytical fact tables → Power BI / DAX.</p>
+        <p>30 dbt tests passed, 3 raised warnings and none failed. Twelve live DAX safety regression checks passed.
+            Missing incident coverage is not treated as zero, and federal reporting changes limit direct comparisons.
+        </p>
+        <footer>Independent portfolio analysis, not affiliated with Waymo. Sources: CPUC, California DMV and Waymo
+            Safety Impact Hub. No login required for this static showcase.</footer>
+    </main>
+</body>
+
+</html>

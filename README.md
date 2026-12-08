@@ -2,16 +2,33 @@
 
 A data project on how robotaxis moved from permitted testing to paid, driverless service in California, built from public regulator and company data.
 
-**Status:** data pipeline built with Python and dbt, tested, and checked against the original version. Power BI report in progress.
+**Status:** Python and dbt pipeline and six-page Power BI report built. The pipeline reports 30 passing tests, 3 documented warnings and no failures; 12 live DAX safety regression checks passed.
+
+## Explore the report
+
+[**View dashboard showcase**](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) · [**Read the six-page PDF**](docs/Power%20BI/California_Robotaxi_Scorecard.pdf) · [**Power BI downloads / Releases**](https://github.com/hrishadamre/california-robotaxi-scorecard/releases)
+
+![Overview dashboard](docs/dashboard/overview.png)
+
+The showcase and PDF are static, accessible without a Power BI account. For interactive analysis use Power BI Desktop on Windows with the PBIP project or a PBIX from Releases if available.
+
+| Dashboard | Preview |
+|---|---|
+| Overview | [View](docs/dashboard/overview.png) |
+| Service | [View](docs/dashboard/service.png) |
+| Safety | [View](docs/dashboard/safety.png) |
+| Human benchmark | [View](docs/dashboard/human-benchmark.png) |
+| Permit landscape | [View](docs/dashboard/permit-ladder.png) |
+| Methods | [View](docs/dashboard/methods.png) |
 
 ## The question
 As robotaxi service scales in California, are safety and service quality keeping up? The scorecard follows one company (Waymo) from DMV permits through CPUC quarterly service reports to safety outcomes.
 
 ## Key findings (Dec 2024 to Jun 2026)
 - Paid, driverless trips grew from **1.82 million** (2025 Q1) to **4.22 million** (2026 Q2), about **2.3x** in five quarters.
-- Collisions per 100,000 trips stayed in a narrow band, **6.2 to 7.6**, and the exact 95% intervals overlap across quarters. Quarter-to-quarter moves are within what chance would produce.
+- Reported collision rates ranged from **6.24 to 7.60 per 100,000 completed trips** across six quarters with incident coverage. Exact 95% Poisson intervals quantify uncertainty; overlapping intervals do not establish equivalent risk. December 2024 is excluded from these rates.
 - About **95%** of ride requests ended in a completed trip, and that held as volume more than doubled.
-- Federal crash reports for California drop from **70 (May 2025) to 33 (June 2025)** while trips kept rising. A federal reporting rule changed on June 16, 2025, so this is a change in what is counted, not evidence of safer driving. The report compares rates per trip and marks the break.
+- Federal crash reports for California drop from **70 (May 2025) to 33 (June 2025)** while trips kept rising. A federal reporting rule changed on June 16, 2025, which limits direct comparisons; the observed decline alone is not evidence of safer driving. The report compares rates per trip and marks the break.
 
 ## Data sources
 | Source | What it provides |
@@ -65,7 +82,7 @@ data/
   model/      the model tables Power BI reads (committed on purpose)
   raw/        CPUC zips (not committed)
 docs/         dbt lineage image, migration notes
-powerbi/      report (in progress)
+powerbi/      Power BI Project (PBIP), report and semantic model
 ```
 
 ## Run it
@@ -79,8 +96,14 @@ python pipeline/run_all.py --engine both    # original Python version + dbt + pa
 ```
 Requires the DuckDB command-line tool and the raw CPUC zips in `data/raw/` (see `pipeline/common.py`). dbt needs Python 3.12.
 
-## Roadmap
-- Power BI report: Overview, Safety, Service, Methods pages (in progress)
+## Open and refresh Power BI
+1. Clone this repository on Windows and open `powerbi/scorecard.pbip` in Power BI Desktop.
+2. In Home → Transform data → Manage parameters, set `DataFolder` to the absolute path of your local `data/model/` directory, including the trailing backslash.
+3. Close & Apply, then Refresh. Keep `data/reference/` alongside `data/model/`.
+4. Alternatively, open the downloadable PBIX from Releases, if available. Its imported data can be explored offline; refresh requires the same path configuration.
+
+Six report pages are complete: Overview, Service, Safety, Human benchmark, Permit ladder and Methods. A hidden Validation page supports internal checks. The saved DAX safety regression query provides 12 checks; these passed in the live model during development.
+
 
 ## Limitations
 Reconciliation tests show the processing is internally consistent, not that the source filings are correct. Trip timestamps, locations and miles are redacted in the public files.
