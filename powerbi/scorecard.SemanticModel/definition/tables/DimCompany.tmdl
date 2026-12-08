@@ -1,0 +1,25 @@
+table DimCompany
+	lineageTag: 6ef1bd25-6bea-4b5f-b207-e1c63c80e7c7
+
+	column Company
+		dataType: string
+		lineageTag: 55493dfc-31c1-4751-8c9e-9d4462e298d7
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCompany = m
+		mode: import
+		source =
+				let
+				    Names = List.Distinct(List.Combine({fact_service_month[company], fact_pilot_metrics_q[company]})),
+				    T     = Table.FromList(List.Sort(Names), Splitter.SplitByNothing(), {"Company"}),
+				    Typed = Table.TransformColumnTypes(T, {{"Company", type text}})
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

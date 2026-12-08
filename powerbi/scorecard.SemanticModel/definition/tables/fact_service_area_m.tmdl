@@ -1,0 +1,115 @@
+table fact_service_area_m
+	lineageTag: 14477f88-76d4-4fc7-9ed7-9ed1985eacdb
+
+	column quarter
+		dataType: string
+		lineageTag: 73a72394-1287-46db-97ce-c8447a82ff92
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 544527f9-abc8-481d-8b9a-95c1ee955bb8
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column program
+		dataType: string
+		lineageTag: fd8cacdb-3d37-4914-8a3e-7c8f307c413e
+		summarizeBy: none
+		sourceColumn: program
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: a41cef8e-78f6-4200-b1ce-9ad4566f39be
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1093579b-6c1b-4a7b-8d71-3c425608e90d
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 8340ebe2-4e1b-4a90-b3be-509a471bffea
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: be5beef8-32e2-430d-a249-4566b36a40e3
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tract
+		dataType: string
+		lineageTag: 2e38b370-9ea6-450d-b745-70c6dfecbd41
+		summarizeBy: none
+		sourceColumn: tract
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_fips
+		dataType: string
+		lineageTag: 4614ce94-3abb-4bad-a465-a86a5a96afa3
+		summarizeBy: none
+		sourceColumn: county_fips
+
+		annotation SummarizationSetBy = Automatic
+
+	column trips_start
+		dataType: double
+		lineageTag: 47486e7f-08df-465b-9c1a-cf7d85a378b5
+		summarizeBy: sum
+		sourceColumn: trips_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProgramKey
+		dataType: string
+		lineageTag: 1fb0ed76-0849-45af-a614-f71b2fc41681
+		summarizeBy: none
+		sourceColumn: ProgramKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_service_area_m = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_service_area_m.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				        {"quarter", type text}, {"company", type text}, {"program", type text}, {"mode", type text},
+				        {"year", Int64.Type}, {"month", Int64.Type}, {"month_start", type date},
+				        {"tract", type text}, {"county_fips", type text}, {"trips_start", type number}},"en-US"),
+				    Keyed = Table.AddColumn(Typed, "ProgramKey", each [program] & "|" & [mode], type text)
+				in
+				    Keyed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1823be0ad8de26932510",
+  "displayName": "Methods",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "bb726ffd14f9a1a02726",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "4eb65d6e9c63cb493420",
+      "target": "10e53b45eb7401ccff4a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4eb65d6e9c63cb493420",
+      "target": "302dbfb53c332a2d7ea6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4eb65d6e9c63cb493420",
+      "target": "339ac874fe2d4b77de79",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4eb65d6e9c63cb493420",
+      "target": "f0dbd88b4e313ad7ed81",
+      "type": "NoFilter"
+    }
+  ]
+}

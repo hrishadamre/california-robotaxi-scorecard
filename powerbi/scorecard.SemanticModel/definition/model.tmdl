@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DataFolder","fnLoadCsv","fact_service_month","fact_trip_outcome_q","fact_incident_q","fact_tract_q","fact_service_area_m","fact_pilot_metrics_q","fact_federal_crash_m","fact_benchmark","fact_rider_only_miles","test_results","DimCounty","dmv_permits","DimQuarter","DimMonth","DimCompany","DimProgram","_Measures"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table fact_service_month
+ref table DateTableTemplate_5fbe427b-6f10-400a-927b-ac1455d8c10a
+ref table fact_trip_outcome_q
+ref table fact_incident_q
+ref table fact_tract_q
+ref table fact_service_area_m
+ref table fact_pilot_metrics_q
+ref table fact_federal_crash_m
+ref table fact_benchmark
+ref table fact_rider_only_miles
+ref table test_results
+ref table DimCounty
+ref table dmv_permits
+ref table DimQuarter
+ref table DimMonth
+ref table LocalDateTable_3e4ada18-fb8c-475e-a3f2-b63f01cda318
+ref table DimCompany
+ref table DimProgram
+ref table _Measures
+ref table PermitStages
+
+ref cultureInfo en-US
+

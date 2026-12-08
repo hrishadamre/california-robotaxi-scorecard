@@ -1,0 +1,175 @@
+EVALUATE
+VAR MissingCoverage =
+    TREATAS (
+        { "2024Q4" },
+        DimQuarter[QuarterKey]
+    )
+
+VAR MixedCoverage =
+    TREATAS (
+        { "2024Q4", "2025Q1" },
+        DimQuarter[QuarterKey]
+    )
+
+RETURN
+    UNION (
+        ROW (
+            "Test", "01 - Missing collision count",
+            "Result",
+                IF (
+                    ISBLANK (
+                        CALCULATE (
+                            [Collisions],
+                            MissingCoverage
+                        )
+                    ),
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "02 - Missing injury count",
+            "Result",
+                IF (
+                    ISBLANK (
+                        CALCULATE (
+                            [Injury Collisions],
+                            MissingCoverage
+                        )
+                    ),
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "03 - Missing exposure",
+            "Result",
+                IF (
+                    ISBLANK (
+                        CALCULATE (
+                            [Rate Trips],
+                            MissingCoverage
+                        )
+                    ),
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "04 - Missing collision rate",
+            "Result",
+                IF (
+                    ISBLANK (
+                        CALCULATE (
+                            [Collisions per 100k],
+                            MissingCoverage
+                        )
+                    ),
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "05 - Missing injury rate",
+            "Result",
+                IF (
+                    ISBLANK (
+                        CALCULATE (
+                            [Injury Collisions per 100k],
+                            MissingCoverage
+                        )
+                    ),
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "06 - Missing confidence bounds",
+            "Result",
+                IF (
+                    ISBLANK (
+                        CALCULATE (
+                            [Collisions per 100k Lower],
+                            MissingCoverage
+                        )
+                    )
+                    &&
+                    ISBLANK (
+                        CALCULATE (
+                            [Collisions per 100k Upper],
+                            MissingCoverage
+                        )
+                    )
+                    &&
+                    ISBLANK (
+                        CALCULATE (
+                            [Injury Collisions per 100k Lower],
+                            MissingCoverage
+                        )
+                    )
+                    &&
+                    ISBLANK (
+                        CALCULATE (
+                            [Injury Collisions per 100k Upper],
+                            MissingCoverage
+                        )
+                    ),
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "07 - Total collisions unchanged",
+            "Result",
+                IF (
+                    [Collisions] = 1316,
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "08 - Total injury count unchanged",
+            "Result",
+                IF (
+                    [Injury Collisions] = 99,
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "09 - Total trips unchanged",
+            "Result",
+                IF (
+                    [Completed Trips] = 19145038,
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "10 - Mixed coverage collisions",
+            "Result",
+                IF (
+                    CALCULATE (
+                        [Collisions],
+                        MixedCoverage
+                    ) = 132,
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "11 - Mixed coverage exposure",
+            "Result",
+                IF (
+                    CALCULATE (
+                        [Rate Trips],
+                        MixedCoverage
+                    ) = 1818206,
+                    "PASS", "FAIL"
+                )
+        ),
+        ROW (
+            "Test", "12 - Mixed coverage collision rate",
+            "Result",
+                IF (
+                    ABS (
+                        CALCULATE (
+                            [Collisions per 100k],
+                            MixedCoverage
+                        ) - 7.26
+                    ) < 0.01,
+                    "PASS", "FAIL"
+                )
+        )
+    )
+ORDER BY [Test]

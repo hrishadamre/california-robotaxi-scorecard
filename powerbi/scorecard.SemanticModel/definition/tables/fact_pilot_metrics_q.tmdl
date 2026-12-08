@@ -1,0 +1,76 @@
+table fact_pilot_metrics_q
+	lineageTag: 68748726-e774-46ee-897c-8f4f75eb7c1b
+
+	column quarter
+		dataType: string
+		lineageTag: 66dab951-0664-48a8-9333-b08fb0ba3b4c
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 3508fd65-9e7f-4885-84fe-44b5d30365fa
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: ce1676ac-c7e7-4ffc-bdfd-348c443d6821
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: a43db275-d12b-498c-84bd-3e9ecad2ec14
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: bf81984e-580a-4e77-b2b9-09142c927218
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column layout
+		dataType: string
+		lineageTag: c50c2c50-5cda-4870-ae37-d5b715df0111
+		summarizeBy: none
+		sourceColumn: layout
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: ac48daa8-449d-45a5-9bba-59cb9158ee11
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pilot_metrics_q = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_pilot_metrics_q.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				        {"quarter", type text}, {"company", type text}, {"mode", type text}, {"metric", type text},
+				        {"value", type number}, {"layout", type text}, {"source_file", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

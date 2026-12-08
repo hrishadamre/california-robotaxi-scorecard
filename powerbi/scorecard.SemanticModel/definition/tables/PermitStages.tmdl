@@ -1,0 +1,36 @@
+table PermitStages
+	lineageTag: 976e0400-d3dd-4647-a8b5-27ab436b9198
+
+	column 'Permit Stage'
+		lineageTag: a494ace0-0dd0-4b2d-b20b-1f62af37bb69
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Permit Stage]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stage Order'
+		formatString: 0
+		lineageTag: fa67bf69-0fc4-4aa6-8462-15ec063b993d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Stage Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PermitStages = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Permit Stage", STRING,
+				    "Stage Order", INTEGER,
+				    {
+				        { "Testing with driver", 1 },
+				        { "Driverless testing", 2 },
+				        { "Deployment", 3 }
+				    }
+				)
+
+	annotation PBI_Id = b6a2dd8ca47c46e8b02b4d67b54a0431
+

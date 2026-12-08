@@ -1,0 +1,171 @@
+table fact_incident_q
+	lineageTag: e9f9ca47-1edd-43f3-a412-c408e8df2395
+
+	column quarter
+		dataType: string
+		lineageTag: 70886f19-cc39-4cce-ba4f-4d54675668dd
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 677f2322-915f-45bb-a157-790e41c9e17b
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column program
+		dataType: string
+		lineageTag: aa2691e3-d4a0-4a93-8fd2-c76a0f99338f
+		summarizeBy: none
+		sourceColumn: program
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: bd3d5c6e-e456-4913-9297-4d0a63f42358
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column collisions
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bdbb808-54d5-4fba-a98c-ddf999cec915
+		summarizeBy: sum
+		sourceColumn: collisions
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_collisions
+		dataType: int64
+		formatString: 0
+		lineageTag: 63ad8457-b66d-4a0d-aba4-d3378a72d14b
+		summarizeBy: sum
+		sourceColumn: injury_collisions
+
+		annotation SummarizationSetBy = Automatic
+
+	column severe_injury_collisions
+		dataType: int64
+		formatString: 0
+		lineageTag: f5dedaca-13c3-4871-86a2-489a580b0cd1
+		summarizeBy: sum
+		sourceColumn: severe_injury_collisions
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedestrian_collisions
+		dataType: int64
+		formatString: 0
+		lineageTag: c59fb1a6-cf2a-4fa3-be48-cdb35184c544
+		summarizeBy: sum
+		sourceColumn: pedestrian_collisions
+
+		annotation SummarizationSetBy = Automatic
+
+	column bike_scooter_collisions
+		dataType: int64
+		formatString: 0
+		lineageTag: 297eb274-eaef-43d7-a04d-b7eaddfe5a5c
+		summarizeBy: sum
+		sourceColumn: bike_scooter_collisions
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaints_safety
+		dataType: int64
+		formatString: 0
+		lineageTag: b4185856-7fd8-4d5c-980c-ecfaa902a68d
+		summarizeBy: sum
+		sourceColumn: complaints_safety
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaints_pickup_dropoff
+		dataType: int64
+		formatString: 0
+		lineageTag: 1543df0f-ba55-4e78-b440-c6927dd947e3
+		summarizeBy: sum
+		sourceColumn: complaints_pickup_dropoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaints_customer_service
+		dataType: int64
+		formatString: 0
+		lineageTag: 262e8ae2-e983-4f51-8216-afda13480f28
+		summarizeBy: sum
+		sourceColumn: complaints_customer_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaints_accessibility
+		dataType: int64
+		formatString: 0
+		lineageTag: 6acc6ef5-f32e-4701-8683-26b1d34a1cef
+		summarizeBy: sum
+		sourceColumn: complaints_accessibility
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaints_other
+		dataType: int64
+		formatString: 0
+		lineageTag: eae76cbd-6af0-49f8-b70a-da7090574a9d
+		summarizeBy: sum
+		sourceColumn: complaints_other
+
+		annotation SummarizationSetBy = Automatic
+
+	column citations
+		dataType: int64
+		formatString: 0
+		lineageTag: a030b7d4-827a-46ee-ac02-f19dde8eb053
+		summarizeBy: sum
+		sourceColumn: citations
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ad80d7c-ab67-440b-8010-3adb0588e849
+		summarizeBy: sum
+		sourceColumn: source_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramKey
+		dataType: string
+		lineageTag: e740c366-d40b-456b-b14d-cf02fdda1462
+		summarizeBy: none
+		sourceColumn: ProgramKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_incident_q = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_incident_q.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				        {"quarter", type text}, {"company", type text}, {"program", type text}, {"mode", type text},
+				        {"collisions", Int64.Type}, {"injury_collisions", Int64.Type}, {"severe_injury_collisions", Int64.Type},
+				        {"pedestrian_collisions", Int64.Type}, {"bike_scooter_collisions", Int64.Type},
+				        {"complaints_safety", Int64.Type}, {"complaints_pickup_dropoff", Int64.Type},
+				        {"complaints_customer_service", Int64.Type}, {"complaints_accessibility", Int64.Type},
+				        {"complaints_other", Int64.Type}, {"citations", Int64.Type}, {"source_rows", Int64.Type}}, "en-US"),
+				    Keyed = Table.AddColumn(Typed, "ProgramKey", each [program] & "|" & [mode], type text)
+				in
+				    Keyed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

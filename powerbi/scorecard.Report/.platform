@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "scorecard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e14d9e2c-64a4-483a-a460-a3fa1d95a16f"
+  }
+}

@@ -1,0 +1,12 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimQuarter[QuarterLabel],
+    "Completed Trips", [Completed Trips],
+    "Eligible Trips", [Rate Trips],
+    "Collisions", [Collisions],
+    "Injury Collisions", [Injury Collisions],
+    "Collision Rate", [Collisions per 100k],
+    "Injury Rate", [Injury Collisions per 100k]
+)
+ORDER BY
+    DimQuarter[QuarterLabel]

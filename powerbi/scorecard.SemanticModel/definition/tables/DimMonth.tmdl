@@ -1,0 +1,65 @@
+table DimMonth
+	lineageTag: 5c98360e-bb5c-4251-b6d1-5069cfe42cca
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 22d7e8b8-3f2a-48bc-b707-0018163dec1c
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		variation Variation
+			isDefault
+			relationship: 871a0c83-8368-4739-9e3b-abc8a3fce0b9
+			defaultHierarchy: LocalDateTable_3e4ada18-fb8c-475e-a3f2-b63f01cda318.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column QuarterKey
+		dataType: string
+		lineageTag: b02c267b-c155-454a-87cf-ee17af279606
+		summarizeBy: none
+		sourceColumn: QuarterKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FederalRulePeriod
+		dataType: string
+		lineageTag: d73027e0-d4ee-4899-a427-4bbf02178b0a
+		summarizeBy: none
+		sourceColumn: FederalRulePeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Display Label' =
+			
+			FORMAT ( DimMonth[MonthStart], "MMM yy" )
+		lineageTag: 7624d7ba-5aec-427c-bd2e-6cdba8d34ff3
+		summarizeBy: none
+		sortByColumn: MonthStart
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMonth = m
+		mode: import
+		source =
+				let
+				    Months  = List.Generate(() => #date(2024, 12, 1), each _ <= #date(2026, 6, 1), each Date.AddMonths(_, 1)),
+				    T       = Table.FromList(Months, Splitter.SplitByNothing(), {"MonthStart"}),
+				    Typed   = Table.TransformColumnTypes(T, {{"MonthStart", type date}}),
+				    Quarter = Table.AddColumn(Typed, "QuarterKey", each
+				                Text.From(Date.Year([MonthStart])) & "Q" & Text.From(Date.QuarterOfYear([MonthStart])), type text),
+				    Rule    = Table.AddColumn(Quarter, "FederalRulePeriod", each
+				                if [MonthStart] < #date(2025, 6, 1) then "Old rule"
+				                else if [MonthStart] = #date(2025, 6, 1) then "Change month" else "New rule", type text)
+				in
+				    Rule
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

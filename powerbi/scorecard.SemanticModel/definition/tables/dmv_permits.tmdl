@@ -1,0 +1,61 @@
+table dmv_permits
+	lineageTag: f954eb0a-88e3-49d2-83ef-dbbef7639e7d
+
+	column company
+		dataType: string
+		lineageTag: 4a92f8f5-848a-4a89-8de7-ff8f10e621c2
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column permit_testing_with_driver
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ff92c00-d991-4b53-b777-2a688e536781
+		summarizeBy: sum
+		sourceColumn: permit_testing_with_driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column permit_driverless_testing
+		dataType: int64
+		formatString: 0
+		lineageTag: b41b015b-fb22-4d2c-988e-b4583cb301ef
+		summarizeBy: sum
+		sourceColumn: permit_driverless_testing
+
+		annotation SummarizationSetBy = Automatic
+
+	column permit_deployment
+		dataType: int64
+		formatString: 0
+		lineageTag: 87d3648f-c336-45e1-bcb3-781fbe92be6a
+		summarizeBy: sum
+		sourceColumn: permit_deployment
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_note
+		dataType: string
+		lineageTag: 469c0d4f-b790-4812-9892-aba4ce1f54ff
+		summarizeBy: none
+		sourceColumn: source_note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dmv_permits = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("..\reference\dmv_permits.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {{"company", type text},
+				        {"permit_testing_with_driver", Int64.Type}, {"permit_driverless_testing", Int64.Type},
+				        {"permit_deployment", Int64.Type}, {"source_note", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

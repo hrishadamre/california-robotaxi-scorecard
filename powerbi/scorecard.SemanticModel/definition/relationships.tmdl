@@ -1,0 +1,89 @@
+relationship AutoDetected_8d304ea7-ec1c-45bc-bea4-adcc34af0d30
+	fromColumn: fact_tract_q.county_fips
+	toColumn: DimCounty.county_fips
+
+relationship AutoDetected_b1a0445e-dbbd-4a66-a4e6-6a625eb507ab
+	fromColumn: fact_service_area_m.county_fips
+	toColumn: DimCounty.county_fips
+
+relationship 871a0c83-8368-4739-9e3b-abc8a3fce0b9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMonth.MonthStart
+	toColumn: LocalDateTable_3e4ada18-fb8c-475e-a3f2-b63f01cda318.Date
+
+relationship 6b65574d-d1b0-b6cc-d12c-1254e0026ca3
+	fromColumn: fact_service_month.ProgramKey
+	toColumn: DimProgram.ProgramKey
+
+relationship 3ae53fa4-7ac9-efe0-e295-672872c06f2a
+	fromColumn: fact_trip_outcome_q.ProgramKey
+	toColumn: DimProgram.ProgramKey
+
+relationship f6bf425d-dbf5-0c39-e168-eeb98aea135e
+	fromColumn: fact_incident_q.ProgramKey
+	toColumn: DimProgram.ProgramKey
+
+relationship ee483a7d-faf5-2e05-0a07-c99b35775f27
+	fromColumn: fact_service_area_m.ProgramKey
+	toColumn: DimProgram.ProgramKey
+
+relationship 61ef3142-5a45-2ca6-7355-aad36d5a997c
+	fromColumn: fact_tract_q.ProgramKey
+	toColumn: DimProgram.ProgramKey
+
+relationship d223eb63-916a-a030-0aac-eb63aa246e4a
+	fromColumn: fact_service_month.company
+	toColumn: DimCompany.Company
+
+relationship 4181e89d-dc5f-d7b5-8607-aeae4dc39633
+	fromColumn: fact_trip_outcome_q.company
+	toColumn: DimCompany.Company
+
+relationship 1aa4734e-4df7-3619-44a8-69143cb8a7b1
+	fromColumn: fact_incident_q.company
+	toColumn: DimCompany.Company
+
+relationship ca764720-1815-c649-94fb-4e0326a71202
+	fromColumn: fact_tract_q.company
+	toColumn: DimCompany.Company
+
+relationship 6fafc10f-379e-3fa6-5e2e-845a3d4d52ba
+	fromColumn: fact_service_area_m.company
+	toColumn: DimCompany.Company
+
+relationship b9ce7dca-fda9-bce0-7a0b-c9947790533d
+	fromColumn: fact_pilot_metrics_q.company
+	toColumn: DimCompany.Company
+
+relationship afa3a850-c74a-7a3f-fabd-6ff63c89836b
+	fromColumn: fact_service_month.month_start
+	toColumn: DimMonth.MonthStart
+
+relationship f6cf3d96-68e9-607e-1699-e82fe1053736
+	fromColumn: fact_service_area_m.month_start
+	toColumn: DimMonth.MonthStart
+
+relationship 19f1085e-a436-7f0e-bb23-c5e551b0cc1d
+	fromColumn: fact_federal_crash_m.month_start
+	toColumn: DimMonth.MonthStart
+
+relationship 7f8db506-a1b9-2d5c-efdd-50b1c953ce5a
+	fromColumn: DimMonth.QuarterKey
+	toColumn: DimQuarter.QuarterKey
+
+relationship 519ab032-68a5-cb9a-7a90-fbb136c3a4fe
+	fromColumn: fact_trip_outcome_q.quarter
+	toColumn: DimQuarter.QuarterKey
+
+relationship d0d9c663-43b4-8e6b-e9b8-4c68d53bd731
+	fromColumn: fact_incident_q.quarter
+	toColumn: DimQuarter.QuarterKey
+
+relationship 7070d107-ffd0-ecc1-eaea-952eb2cf0cbb
+	fromColumn: fact_tract_q.quarter
+	toColumn: DimQuarter.QuarterKey
+
+relationship 023db318-941f-612b-fb31-c8bb9208d04f
+	fromColumn: fact_pilot_metrics_q.quarter
+	toColumn: DimQuarter.QuarterKey
+

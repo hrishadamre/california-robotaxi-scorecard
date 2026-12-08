@@ -1,0 +1,94 @@
+table fact_tract_q
+	lineageTag: 4542de67-62a0-4f51-a13e-fd46ea0abb41
+
+	column quarter
+		dataType: string
+		lineageTag: 9d9dab67-256c-41c8-9cec-7f7b6c7344d6
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 25146320-9b63-4474-b1ba-7538480e0f26
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column program
+		dataType: string
+		lineageTag: 7bccaca0-0b3d-4abb-bce1-b58f4bd6e5e6
+		summarizeBy: none
+		sourceColumn: program
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: dfe7fcfe-e229-4ba0-9c58-f158d2148776
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column tract
+		dataType: string
+		lineageTag: 4f5ea654-0883-4c86-84f1-78c271063ff9
+		summarizeBy: none
+		sourceColumn: tract
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_fips
+		dataType: string
+		lineageTag: 414ffde3-112f-49f2-b923-a39bc65d071f
+		summarizeBy: none
+		sourceColumn: county_fips
+
+		annotation SummarizationSetBy = Automatic
+
+	column collisions_all
+		dataType: int64
+		formatString: 0
+		lineageTag: e53a253e-886f-41fb-86ae-09f78c97fc83
+		summarizeBy: sum
+		sourceColumn: collisions_all
+
+		annotation SummarizationSetBy = Automatic
+
+	column collisions_pickup_dropoff
+		dataType: int64
+		formatString: 0
+		lineageTag: c4867a43-6c9c-4fa9-b3b7-6cb770dbf3b7
+		summarizeBy: sum
+		sourceColumn: collisions_pickup_dropoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramKey
+		dataType: string
+		lineageTag: 8dd0c40d-54a6-4052-a530-01f7d8209bb1
+		summarizeBy: none
+		sourceColumn: ProgramKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_tract_q = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_tract_q.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				        {"quarter", type text}, {"company", type text}, {"program", type text}, {"mode", type text},
+				        {"tract", type text}, {"county_fips", type text},
+				        {"collisions_all", Int64.Type}, {"collisions_pickup_dropoff", Int64.Type}},"en-US"),
+				    Keyed = Table.AddColumn(Typed, "ProgramKey", each [program] & "|" & [mode], type text)
+				in
+				    Keyed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

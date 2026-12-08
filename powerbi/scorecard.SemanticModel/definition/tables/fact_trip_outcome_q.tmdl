@@ -1,0 +1,109 @@
+table fact_trip_outcome_q
+	lineageTag: 3a16f278-a04d-4a2c-bf5d-ecd86fcae606
+
+	column quarter
+		dataType: string
+		lineageTag: 3c02c557-c479-4dbf-9347-1370a0bedae1
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 44502fb0-0351-4f6f-ad63-ef79a4aa4df4
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column program
+		dataType: string
+		lineageTag: 394282ee-2276-46ac-95a3-19755615a6e2
+		summarizeBy: none
+		sourceColumn: program
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: 52fc4d3e-c01c-487e-999d-7f4882551695
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column fulfilled
+		dataType: string
+		lineageTag: 4748ca6b-8a34-44f0-8468-d39ec9a9a6e1
+		summarizeBy: none
+		sourceColumn: fulfilled
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_unfulfilled
+		dataType: string
+		lineageTag: e7e0343b-4ee2-4c7f-bd0c-587a297d4eaa
+		summarizeBy: none
+		sourceColumn: reason_unfulfilled
+
+		annotation SummarizationSetBy = Automatic
+
+	column wav_requested
+		dataType: string
+		lineageTag: 7ebfc0ed-467c-4e74-945f-5b9fb1b40812
+		summarizeBy: none
+		sourceColumn: wav_requested
+
+		annotation SummarizationSetBy = Automatic
+
+	column shared
+		dataType: string
+		lineageTag: 39f2e3f2-ebcb-4a21-97dc-713ded09eeb4
+		summarizeBy: none
+		sourceColumn: shared
+
+		annotation SummarizationSetBy = Automatic
+
+	column fared
+		dataType: string
+		lineageTag: bd0dce1b-e2d5-4be2-ab5f-ffcfb077c8f0
+		summarizeBy: none
+		sourceColumn: fared
+
+		annotation SummarizationSetBy = Automatic
+
+	column requests
+		dataType: int64
+		formatString: 0
+		lineageTag: d0292a48-db5a-4dbd-bfc4-b4d9e0c86142
+		summarizeBy: sum
+		sourceColumn: requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramKey
+		dataType: string
+		lineageTag: c6e5f62b-815a-48a5-81d7-904d391839a0
+		summarizeBy: none
+		sourceColumn: ProgramKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_trip_outcome_q = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_trip_outcome_q.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				        {"quarter", type text}, {"company", type text}, {"program", type text}, {"mode", type text},
+				        {"fulfilled", type text}, {"reason_unfulfilled", type text}, {"wav_requested", type text},
+				        {"shared", type text}, {"fared", type text}, {"requests", Int64.Type}},"en-US"),
+				    Keyed = Table.AddColumn(Typed, "ProgramKey", each [program] & "|" & [mode], type text)
+				in
+				    Keyed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

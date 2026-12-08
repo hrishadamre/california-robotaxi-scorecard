@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "92fc977726139239934f",
+  "position": {
+    "x": 20,
+    "y": 610,
+    "z": 2000,
+    "height": 45,
+    "width": 1240,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Note: Comparisons use Waymo's published human-driver benchmarks and mileage-based crash rates. Positive reductions indicate lower Waymo crash rates. Confidence intervals reflect the source estimates. Undefined comparisons are shown as blank.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#666666"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

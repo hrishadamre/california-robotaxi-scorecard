@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "scorecard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2e4def69-ab7b-4b99-9b80-2b7c5f1ba49a"
+  }
+}

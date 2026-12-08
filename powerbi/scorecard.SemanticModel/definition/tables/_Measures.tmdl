@@ -1,0 +1,560 @@
+table _Measures
+	lineageTag: 1ad38eb7-6416-4186-91b4-8123dda3a227
+
+	measure 'Completed Trips' =
+			
+			CALCULATE (
+			    SUM ( fact_service_month[trips] ),
+			    DimProgram[ProgramKey] = "deployment|driverless"
+			)
+		formatString: #,0
+		lineageTag: 9c05f96c-b2a4-4399-8117-95dcdeac0402
+
+	measure Collisions =
+			
+			CALCULATE (
+			    SUM ( fact_incident_q[collisions] ),
+			    DimProgram[ProgramKey] = "deployment|driverless",
+			    KEEPFILTERS (
+			        DimQuarter[QuarterKey] <> "2024Q4"
+			    )
+			)
+		formatString: #,0
+		lineageTag: 49130ae8-0c26-422f-bbc3-0e5aff3634b7
+
+	measure 'Rate Trips' =
+			
+			CALCULATE (
+			    [Completed Trips],
+			    KEEPFILTERS (
+			        DimQuarter[QuarterKey] <> "2024Q4"
+			    )
+			)
+		formatString: 0
+		lineageTag: 662f6348-414d-409f-8322-9026e60ecad6
+
+	measure 'Collisions per 100k' =
+			
+			VAR n = [Rate Trips]
+			RETURN
+			    IF ( n > 0, DIVIDE ( [Collisions], n ) * 100000 )
+		formatString: 0.00
+		lineageTag: acbb5692-f435-4ff9-a69a-30f3b2630ec7
+
+	measure Requests =
+			
+			CALCULATE (
+			    SUM ( fact_trip_outcome_q[requests] ),
+			    DimProgram[ProgramKey] = "deployment|driverless"
+			)
+		formatString: #,0
+		lineageTag: d3cb1b1d-a1c9-43c7-be56-cb1816e6245d
+
+	measure 'Fulfilled Requests' =
+			
+			CALCULATE ( [Requests], fact_trip_outcome_q[fulfilled] = "Y" )
+		formatString: 0
+		lineageTag: faa8b6b3-b38d-4cf2-b46e-f9c5f769e953
+
+	measure 'Valid Requests' =
+			
+			CALCULATE ( [Requests], fact_trip_outcome_q[fulfilled] IN { "Y", "N" } )
+		formatString: 0
+		lineageTag: 2371eba5-a3d5-426d-bdf2-d0936663cabf
+
+	measure 'Fulfilment %' =
+			
+			DIVIDE ( [Fulfilled Requests], [Valid Requests] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7ed71708-fcce-4d1e-8a91-75fd2af66d78
+
+	measure 'Collisions per 100k Lower' =
+			
+			VAR k = [Collisions]
+			VAR n = [Rate Trips]
+			RETURN IF ( ISBLANK ( n ) || n = 0, BLANK (), IF ( k = 0, 0, CHISQ.INV ( 0.025, 2 * k ) / 2 / n * 100000 ) )
+		formatString: 0.00
+		lineageTag: a795b8fb-3bf9-490c-974d-005acbc530e2
+
+	measure 'Collisions per 100k Upper' =
+			
+			VAR k = [Collisions]
+			VAR n = [Rate Trips]
+			RETURN IF ( ISBLANK ( n ) || n = 0, BLANK (), CHISQ.INV ( 0.975, 2 * ( k + 1 ) ) / 2 / n * 100000 )
+		formatString: 0.00
+		lineageTag: d3ceb790-68ef-4cfc-a05a-35212e6cddee
+
+	measure 'Rider-mile Share' =
+			
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( fact_service_month[vmt_p3] ),
+			        SUM ( fact_service_month[vmt_p1] )
+			            + SUM ( fact_service_month[vmt_p2] )
+			            + SUM ( fact_service_month[vmt_p3] )
+			    ),
+			    DimProgram[ProgramKey] = "deployment|driverless"
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: adf2c8e0-f876-493d-a007-23126371147b
+
+	measure 'Idle Minutes per Trip' =
+			
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( fact_service_month[waiting_h] ) * 60,
+			        [Completed Trips]
+			    ),
+			    DimProgram[ProgramKey] = "deployment|driverless"
+			)
+		formatString: 0.0
+		lineageTag: 1a62b2b2-c4e1-49ab-86e2-4572d96321f1
+
+	measure 'Service Area Tracts' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_service_area_m[tract] ),
+			    DimProgram[ProgramKey] = "deployment|driverless"
+			)
+		formatString: #,0
+		lineageTag: 53bfa3c5-4a8e-4c62-8f01-f2c65d8687da
+
+	measure 'Latest Selected Quarter' =
+			
+			MAXX (
+			    ALLSELECTED ( DimQuarter ),
+			    DimQuarter[QuarterIndex]
+			)
+		formatString: 0
+		lineageTag: 04e5c359-53af-4556-b8bf-f0d791a1798d
+
+	measure 'Latest Fulfilment %' =
+			
+			VAR Q = [Latest Selected Quarter]
+			RETURN
+			    CALCULATE (
+			        [Fulfilment %],
+			        KEEPFILTERS ( DimQuarter[QuarterIndex] = Q )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d633113b-2f4a-44e8-b31e-ad7217311031
+
+	measure 'Latest Rider-mile Share' =
+			
+			VAR Q = [Latest Selected Quarter]
+			RETURN
+			    CALCULATE (
+			        [Rider-mile Share],
+			        KEEPFILTERS ( DimQuarter[QuarterIndex] = Q )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ea2d4ab9-230a-4721-988b-a02951079a1e
+
+	measure 'Latest Service Area Tracts' =
+			
+			VAR Q = [Latest Selected Quarter]
+			RETURN
+			    CALCULATE (
+			        [Service Area Tracts],
+			        KEEPFILTERS ( DimQuarter[QuarterIndex] = Q )
+			    )
+		formatString: #,0
+		lineageTag: 6a0f7a47-e7f5-4a32-bffe-38efb60185d3
+
+	measure 'Latest Idle Minutes per Trip' =
+			
+			VAR Q = [Latest Selected Quarter]
+			RETURN
+			    CALCULATE (
+			        [Idle Minutes per Trip],
+			        KEEPFILTERS ( DimQuarter[QuarterIndex] = Q )
+			    )
+		formatString: 0.0
+		lineageTag: 321093c8-690d-43cb-8aff-94b09cdacbd2
+
+	measure 'Injury Collisions' =
+			
+			CALCULATE (
+			    SUM ( fact_incident_q[injury_collisions] ),
+			    DimProgram[ProgramKey] = "deployment|driverless",
+			    KEEPFILTERS (
+			        DimQuarter[QuarterKey] <> "2024Q4"
+			    )
+			)
+		formatString: #,0
+		lineageTag: 1e6778b5-fb89-458d-af70-003403374b35
+
+	measure 'Injury Collisions per 100k' =
+			
+			VAR n = [Rate Trips]
+			RETURN
+			    IF (
+			        n > 0,
+			        DIVIDE ( [Injury Collisions], n ) * 100000
+			    )
+		formatString: 0.00
+		lineageTag: 56098364-393f-4163-b588-8289c09e893a
+
+	measure 'Injury Collisions per 100k Lower' =
+			
+			VAR k = [Injury Collisions]
+			VAR n = [Rate Trips]
+			RETURN
+			    IF (
+			        n > 0,
+			        IF (
+			            k = 0,
+			            0,
+			            CHISQ.INV ( 0.025, 2 * k ) / 2
+			        ) / n * 100000
+			    )
+		formatString: 0.00
+		lineageTag: aed7748b-dd35-4513-a516-91c02bd6c464
+
+	measure 'Injury Collisions per 100k Upper' =
+			
+			VAR k = [Injury Collisions]
+			VAR n = [Rate Trips]
+			RETURN
+			    IF (
+			        n > 0,
+			        CHISQ.INV (
+			            0.975,
+			            2 * ( k + 1 )
+			        ) / 2 / n * 100000
+			    )
+		formatString: 0.00
+		lineageTag: 43bd9601-a5a7-4d84-bd8e-af66a48a2523
+
+	measure 'Federal Crashes CA' =
+			
+			CALCULATE (
+			    SUM ( fact_federal_crash_m[crashes] ),
+			    fact_federal_crash_m[state] = "California"
+			)
+		formatString: #,0
+		lineageTag: 47c8caf1-4d67-4d69-bb4e-947610287e84
+
+	measure 'Federal Crash Bar Color' =
+			
+			VAR M = SELECTEDVALUE ( DimMonth[MonthStart] )
+			RETURN
+			    IF (
+			        M IN {
+			            DATE ( 2025, 5, 1 ),
+			            DATE ( 2025, 6, 1 )
+			        },
+			        "#D95F02",
+			        "#9CA3AF"
+			    )
+		lineageTag: cd740272-b2c4-4b78-a6fd-7243405ef4d2
+
+	measure 'Benchmark Record Count' =
+			
+			COUNTROWS ( fact_benchmark )
+		formatString: 0
+		lineageTag: 6c941e83-c710-4890-a9f6-9aff91dcc81c
+
+	measure 'Waymo Crash Rate' =
+			
+			IF (
+			    [Benchmark Record Count] = 1,
+			    SELECTEDVALUE (
+			        fact_benchmark[waymo_per_million_miles]
+			    )
+			)
+		lineageTag: 0373fd06-0f7b-47e4-92d1-7d57e4893a58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Human Benchmark Rate' =
+			
+			IF (
+			    [Benchmark Record Count] = 1,
+			    SELECTEDVALUE (
+			        fact_benchmark[benchmark_per_million_miles]
+			    )
+			)
+		formatString: 0.00
+		lineageTag: 25b4d49a-3c30-4be0-8d0a-91bf34012a98
+
+	measure 'Relative Crash Reduction %' =
+			
+			VAR Difference =
+			    SELECTEDVALUE ( fact_benchmark[pct_difference] )
+			RETURN
+			    IF (
+			        [Benchmark Record Count] = 1
+			            && [Human Benchmark Rate] > 0
+			            && NOT ISBLANK ( Difference ),
+			        -Difference,
+			        BLANK ()
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 024ae648-3ab6-442d-b6a5-d598b676d116
+
+	measure 'Relative Reduction Lower' =
+			
+			VAR UpperBound =
+			    SELECTEDVALUE ( fact_benchmark[pct_difference_high] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Relative Crash Reduction %] )
+			            && NOT ISBLANK ( UpperBound ),
+			        -UpperBound,
+			        BLANK ()
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d7f6e29e-0d39-4b7e-b8d0-7dc484c6bf45
+
+	measure 'Relative Reduction Upper' =
+			
+			VAR LowerBound =
+			    SELECTEDVALUE ( fact_benchmark[pct_difference_low] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Relative Crash Reduction %] )
+			            && NOT ISBLANK ( LowerBound ),
+			        -LowerBound,
+			        BLANK ()
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fac4677b-ded1-4b72-b370-749284e0f3fb
+
+	measure 'Waymo Crash Count' =
+			
+			IF (
+			    [Benchmark Record Count] = 1,
+			    SELECTEDVALUE ( fact_benchmark[waymo_count] )
+			)
+		formatString: 0
+		lineageTag: 59ba86fd-5f14-4986-8685-1fcb27b231ff
+
+	measure 'Testing with Driver Companies' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( dmv_permits[company] ),
+			    KEEPFILTERS (
+			        dmv_permits[permit_testing_with_driver] = 1
+			    )
+			) + 0
+		formatString: 0
+		lineageTag: 3d14cda0-78d2-425b-92e6-5f927116067b
+
+	measure 'Driverless Testing Companies' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( dmv_permits[company] ),
+			    KEEPFILTERS (
+			        dmv_permits[permit_driverless_testing] = 1
+			    )
+			) + 0
+		formatString: 0
+		lineageTag: 669f3efd-b45c-4b17-a265-14d00d02cffa
+
+	measure 'Deployment Companies' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( dmv_permits[company] ),
+			    KEEPFILTERS (
+			        dmv_permits[permit_deployment] = 1
+			    )
+			) + 0
+		formatString: 0
+		lineageTag: 6c06639a-21f4-49a4-a670-706ab44ded46
+
+	measure 'Total Permit Companies' =
+			
+			DISTINCTCOUNT ( dmv_permits[company] )
+		formatString: 0
+		lineageTag: e27277b6-748f-4250-b05f-d9fc99052288
+
+	measure 'Companies by Permit Stage' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( PermitStages[Stage Order] ),
+			    1, [Testing with Driver Companies],
+			    2, [Driverless Testing Companies],
+			    3, [Deployment Companies],
+			    BLANK ()
+			)
+		formatString: 0
+		lineageTag: 11c99f9a-6ca9-4110-9025-62b452e11677
+
+	measure 'Total Data Tests' =
+			
+			COUNTROWS ( test_results ) + 0
+		formatString: 0
+		lineageTag: 7d53b0d1-1081-4922-a792-c08f6829a26a
+
+	measure 'Passed Data Tests' =
+			
+			CALCULATE (
+			    [Total Data Tests],
+			    KEEPFILTERS (
+			        test_results[result] = "PASS"
+			    )
+			)
+		formatString: 0
+		lineageTag: ded16160-74cd-4e33-a43e-d6b79605d8e7
+
+	measure 'Warning Data Tests' =
+			
+			CALCULATE (
+			    [Total Data Tests],
+			    KEEPFILTERS (
+			        test_results[result] = "WARN"
+			    )
+			)
+		formatString: 0
+		lineageTag: d09c83cf-e8e1-496e-864b-a6b9b0664626
+
+	measure 'Failed Data Tests' =
+			
+			CALCULATE (
+			    [Total Data Tests],
+			    KEEPFILTERS (
+			        test_results[result] = "FAIL"
+			    )
+			)
+		formatString: 0
+		lineageTag: 74abb3b3-c404-4d4a-a74f-6e5cf17fdd64
+
+	measure 'Data Test Pass Rate' =
+			
+			DIVIDE (
+			    [Passed Data Tests],
+			    [Total Data Tests]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4ca3d69f-7124-4cad-93dc-afc59d273e4c
+
+	measure 'Test Status Color' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( test_results[result] ),
+			    "PASS", "#238636",
+			    "WARN", "#B7791F",
+			    "FAIL", "#C62828",
+			    "#555555"
+			)
+		lineageTag: b3e8ce3e-763b-46ff-b872-f3c84267e50e
+
+	measure 'Selected Reporting Period' =
+			
+			VAR QuarterCount =
+			    COUNTROWS (
+			        VALUES ( DimQuarter[QuarterKey] )
+			    )
+			VAR TotalQuarters =
+			    CALCULATE (
+			        DISTINCTCOUNT ( DimQuarter[QuarterKey] ),
+			        REMOVEFILTERS ( DimQuarter )
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        QuarterCount = 0, "No reporting period",
+			        QuarterCount = TotalQuarters, "All reporting quarters",
+			        QuarterCount = 1,
+			            SELECTEDVALUE ( DimQuarter[QuarterLabel] ),
+			        FORMAT ( QuarterCount, "0" ) & " selected quarters"
+			    )
+		lineageTag: d77209bb-527a-4556-9bbd-7d183f308e9b
+
+	measure 'Overview Headline' =
+			
+			VAR QuarterCount =
+			    COUNTROWS (
+			        VALUES ( DimQuarter[QuarterKey] )
+			    )
+			VAR TotalQuarters =
+			    CALCULATE (
+			        DISTINCTCOUNT ( DimQuarter[QuarterKey] ),
+			        REMOVEFILTERS ( DimQuarter )
+			    )
+			RETURN
+			    IF (
+			        QuarterCount = TotalQuarters,
+			        "Paid driverless trips grew 2.3× from 2025 Q1 to 2026 Q2",
+			        "California robotaxi activity | "
+			            & [Selected Reporting Period]
+			    )
+		lineageTag: 71361a1f-2618-43e2-8feb-489f19b2ba81
+
+	measure 'Service Headline' =
+			
+			VAR QuarterCount =
+			    COUNTROWS (
+			        VALUES ( DimQuarter[QuarterKey] )
+			    )
+			VAR TotalQuarters =
+			    CALCULATE (
+			        DISTINCTCOUNT ( DimQuarter[QuarterKey] ),
+			        REMOVEFILTERS ( DimQuarter )
+			    )
+			RETURN
+			    IF (
+			        QuarterCount = TotalQuarters,
+			        "Fulfilment stayed near 95% as vehicle utilization improved",
+			        "Service performance | "
+			            & [Selected Reporting Period]
+			    )
+		lineageTag: bb6d467d-d6cc-4816-8b6b-77c55f880e85
+
+	measure 'Safety Headline' =
+			
+			VAR QuarterCount =
+			    COUNTROWS (
+			        VALUES ( DimQuarter[QuarterKey] )
+			    )
+			VAR TotalQuarters =
+			    CALCULATE (
+			        DISTINCTCOUNT ( DimQuarter[QuarterKey] ),
+			        REMOVEFILTERS ( DimQuarter )
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Rate Trips] ),
+			            "CPUC incident coverage unavailable | "
+			                & [Selected Reporting Period],
+			        QuarterCount = TotalQuarters,
+			            "Reported collision rates ranged from 6.24 to 7.60 per 100k trips",
+			        "Reported safety performance | "
+			            & [Selected Reporting Period]
+			    )
+		lineageTag: 4d50375f-5c29-4509-98f1-8d5e2a8a2114
+
+	measure 'Quarter Coverage Color' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( DimQuarter[Coverage] ),
+			    "December only", "#9CA3AF",
+			    "Full quarter", "#2166AC",
+			    "#2166AC"
+			)
+		lineageTag: 3a2b6e42-c6dc-44c7-afb8-175bf4540eba
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 2064aef9-aa9e-44f3-9471-c40fc5c21413
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

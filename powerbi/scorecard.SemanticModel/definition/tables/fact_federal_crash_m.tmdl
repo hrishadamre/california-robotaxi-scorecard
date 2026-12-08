@@ -1,0 +1,136 @@
+table fact_federal_crash_m
+	lineageTag: 320d078b-7d1f-4a8d-897f-6d8f32bdac65
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 99a91484-7025-44a6-8e48-cd47b93c11d4
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a57fb8b-447c-46f2-8b9c-4fb7a7868da7
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 609f475b-1ece-43f0-ac00-b6ed00450228
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column state
+		dataType: string
+		lineageTag: 47bc0a07-2b63-4294-9b85-bd024ca02007
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column county
+		dataType: string
+		lineageTag: 48263fbe-5868-4a3e-84ae-9e8984e7831d
+		summarizeBy: none
+		sourceColumn: county
+
+		annotation SummarizationSetBy = Automatic
+
+	column road_type
+		dataType: string
+		lineageTag: ec6e3123-e18e-465a-9a5b-d9e2d238f3a7
+		summarizeBy: none
+		sourceColumn: road_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column crash_type
+		dataType: string
+		lineageTag: 5c94ed3a-4ab0-4541-999c-197979c51173
+		summarizeBy: none
+		sourceColumn: crash_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sgo_rule_version
+		dataType: string
+		lineageTag: b9108bda-74f6-4f55-b74c-c9c3b3a9d5d5
+		summarizeBy: none
+		sourceColumn: sgo_rule_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column crashes
+		dataType: int64
+		formatString: 0
+		lineageTag: cf0ec4d0-f417-40c3-aab5-88b533c938e8
+		summarizeBy: sum
+		sourceColumn: crashes
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_crashes
+		dataType: int64
+		formatString: 0
+		lineageTag: 18646fa6-e653-4a46-b468-0d4025b41ccd
+		summarizeBy: sum
+		sourceColumn: injury_crashes
+
+		annotation SummarizationSetBy = Automatic
+
+	column police_reported_crashes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a4c917a-82c7-4928-9029-ea35b86c9a5c
+		summarizeBy: sum
+		sourceColumn: police_reported_crashes
+
+		annotation SummarizationSetBy = Automatic
+
+	column serious_injury_crashes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2018d7c9-7365-48d7-9966-c4204414728e
+		summarizeBy: sum
+		sourceColumn: serious_injury_crashes
+
+		annotation SummarizationSetBy = Automatic
+
+	column airbag_crashes
+		dataType: int64
+		formatString: 0
+		lineageTag: e6bafdbb-27e6-4c79-af2c-ddf6483eee60
+		summarizeBy: sum
+		sourceColumn: airbag_crashes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_federal_crash_m = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_federal_crash_m.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				        {"year", Int64.Type}, {"month", Int64.Type}, {"month_start", type date},
+				        {"state", type text}, {"county", type text}, {"road_type", type text}, {"crash_type", type text},
+				        {"sgo_rule_version", type text}, {"crashes", Int64.Type}, {"injury_crashes", Int64.Type},
+				        {"police_reported_crashes", Int64.Type}, {"serious_injury_crashes", Int64.Type},
+				        {"airbag_crashes", Int64.Type}}, "en-US"),
+				    Windowed = Table.SelectRows(Typed, each [month_start] >= #date(2024,12,1) and [month_start] <= #date(2026,6,1))
+				in
+				    Windowed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

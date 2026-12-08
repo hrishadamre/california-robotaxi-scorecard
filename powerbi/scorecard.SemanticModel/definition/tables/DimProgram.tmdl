@@ -1,0 +1,50 @@
+table DimProgram
+	lineageTag: b42910f2-7609-437d-a805-7474d74c9139
+
+	column program
+		dataType: string
+		lineageTag: cf91c525-270c-4e14-889b-21a626e11716
+		summarizeBy: none
+		sourceColumn: program
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: d7472649-8a68-4db3-8190-2acb26038e51
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramKey
+		dataType: string
+		lineageTag: ec939201-d68d-4b2e-a0f7-56492f0d7fbc
+		summarizeBy: none
+		sourceColumn: ProgramKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramLabel
+		dataType: string
+		lineageTag: c4bb1660-a069-492e-a987-c2b25c20a2fb
+		summarizeBy: none
+		sourceColumn: ProgramLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProgram = m
+		mode: import
+		source =
+				let
+				    Src   = Table.Distinct(Table.SelectColumns(fact_incident_q, {"program", "mode"})),
+				    Key   = Table.AddColumn(Src, "ProgramKey", each [program] & "|" & [mode], type text),
+				    Label = Table.AddColumn(Key, "ProgramLabel",
+				              each (if [program] = "deployment" then "Paid deployment" else "Free pilot") & ", " & [mode], type text)
+				in
+				    Label
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

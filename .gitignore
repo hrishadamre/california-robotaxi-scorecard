@@ -18,3 +18,25 @@ dbt/logs/
 dbt/dbt_packages/
 scratch/
 .venv-lab/
+
+# Power BI local files and caches
+**/.pbi/
+*.pbix
+*.abf
+
+# Local credentials and environment
+.env
+.venv/
+__pycache__/
+profiles.yml
+
+# Power BI local files and caches
+**/.pbi/
+*.pbix
+*.abf
+
+# Local credentials and environment
+.env
+.venv/
+__pycache__/
+profiles.yml

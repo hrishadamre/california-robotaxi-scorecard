@@ -1,0 +1,187 @@
+table fact_service_month
+	lineageTag: 2fbefdcb-ef6d-4739-890f-1e23358176c3
+
+	column quarter
+		dataType: string
+		lineageTag: 8ecade67-f3ee-46e7-8ebd-f9cbcea104e9
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 400d2afa-5940-456d-b8e3-994be5f3054f
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column program
+		dataType: string
+		lineageTag: 8e5ef679-3122-4faa-9800-cc92537c4d2c
+		summarizeBy: none
+		sourceColumn: program
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: cf74a12a-6764-485f-9a9f-7a6bb101139f
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: bf484d9a-fbf9-4f4d-9784-1809cdfba2d4
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 67fa91fb-ab39-48d3-bef4-714489b9e280
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0ad9b948-6b51-4c84-8599-d7ce42995dec
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column trips
+		dataType: int64
+		formatString: 0
+		lineageTag: 306a84d7-87cc-4abc-a835-d9e5a1575b34
+		summarizeBy: sum
+		sourceColumn: trips
+
+		annotation SummarizationSetBy = Automatic
+
+	column waiting_h
+		dataType: double
+		lineageTag: 6c782471-f6c7-4ad8-9495-e31e7b35b61e
+		summarizeBy: sum
+		sourceColumn: waiting_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vmt_p1
+		dataType: double
+		lineageTag: db11540b-cf17-4d4c-883f-f13008733290
+		summarizeBy: sum
+		sourceColumn: vmt_p1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vmt_p2
+		dataType: double
+		lineageTag: 3b97c902-efca-453e-a0ee-15b1423b3b84
+		summarizeBy: sum
+		sourceColumn: vmt_p2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vmt_p3
+		dataType: double
+		lineageTag: d504eddf-b26b-4dac-8b4f-cd04029fc399
+		summarizeBy: sum
+		sourceColumn: vmt_p3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vmt_zev
+		dataType: string
+		lineageTag: cc181979-a4df-45c3-b649-37b727b93f16
+		summarizeBy: none
+		sourceColumn: vmt_zev
+
+		annotation SummarizationSetBy = Automatic
+
+	column passengers
+		dataType: string
+		lineageTag: 1be07936-cc22-40e8-a017-32fee12d414d
+		summarizeBy: none
+		sourceColumn: passengers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pmt
+		dataType: string
+		lineageTag: 7f2dab67-d28b-4130-8aa1-b300207db8c9
+		summarizeBy: none
+		sourceColumn: pmt
+
+		annotation SummarizationSetBy = Automatic
+
+	column wav_requested
+		dataType: string
+		lineageTag: 85899f7e-21ac-4f27-beea-a4dbe46c2000
+		summarizeBy: none
+		sourceColumn: wav_requested
+
+		annotation SummarizationSetBy = Automatic
+
+	column wav_fulfilled
+		dataType: string
+		lineageTag: ec1a29a6-4b26-4b51-b6a1-05bed6ff2fc8
+		summarizeBy: none
+		sourceColumn: wav_fulfilled
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_files
+		dataType: string
+		lineageTag: d86e3762-af99-441c-bd41-a5b13eb1a1ac
+		summarizeBy: none
+		sourceColumn: source_files
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramKey
+		dataType: string
+		lineageTag: 17bf09c0-2869-422e-85fc-84059177bc96
+		summarizeBy: none
+		sourceColumn: ProgramKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_service_month = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_service_month.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				               {"quarter", type text}, {"company", type text}, {"program", type text}, {"mode", type text},
+				               {"year", Int64.Type}, {"month", Int64.Type}, {"month_start", type date},
+				               {"trips", Int64.Type}, {"waiting_h", type number},
+				               {"vmt_p1", type number}, {"vmt_p2", type number}, {"vmt_p3", type number}}, "en-US"),
+				    Keyed = Table.AddColumn(Typed, "ProgramKey", each [program] & "|" & [mode], type text)
+				in
+				    Keyed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

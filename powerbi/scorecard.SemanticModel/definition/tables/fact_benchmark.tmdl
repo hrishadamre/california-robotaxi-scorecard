@@ -1,0 +1,139 @@
+table fact_benchmark
+	lineageTag: da3f1c43-1ba0-4281-b060-4c320ec331c9
+
+	column outcome
+		dataType: string
+		lineageTag: 47cb4ff0-83b3-4d0d-9a8a-235545739621
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark_version
+		dataType: string
+		lineageTag: a4b34353-b816-4279-b9a9-c3a854e824ec
+		summarizeBy: none
+		sourceColumn: benchmark_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column area
+		dataType: string
+		lineageTag: b9ab44a7-bd25-40e8-b943-13de06986b46
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	column grouping_type
+		dataType: string
+		lineageTag: 49b6042d-eb12-46fc-95f7-1e5eecbd59ad
+		summarizeBy: none
+		sourceColumn: grouping_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column crash_group
+		dataType: string
+		lineageTag: fb4cf2ce-a4d0-4727-a43e-13b182b85a8a
+		summarizeBy: none
+		sourceColumn: crash_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column waymo_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a7d18ef-09b5-4b93-b890-5a3f514d1e8c
+		summarizeBy: sum
+		sourceColumn: waymo_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column waymo_per_million_miles
+		dataType: double
+		lineageTag: 30178867-2856-4332-a21a-4acb9ad2ffa1
+		summarizeBy: sum
+		sourceColumn: waymo_per_million_miles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column benchmark_per_million_miles
+		dataType: double
+		lineageTag: 8cd6ca86-6acf-4fc5-ba4f-8275d56fa372
+		summarizeBy: sum
+		sourceColumn: benchmark_per_million_miles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_difference
+		dataType: double
+		lineageTag: 07355a17-1f94-4f72-8a2b-3078a2cce054
+		summarizeBy: sum
+		sourceColumn: pct_difference
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_difference_low
+		dataType: double
+		lineageTag: a7a52adc-87f1-409f-bfcf-d3483bdad7f5
+		summarizeBy: sum
+		sourceColumn: pct_difference_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_difference_high
+		dataType: double
+		lineageTag: cdf5bb11-6b82-416b-89d7-c6d74dc7e057
+		summarizeBy: sum
+		sourceColumn: pct_difference_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_benchmark = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_benchmark.csv"),
+				
+				    Cleaned = Table.ReplaceValue(
+				        Source,
+				        "nan",
+				        null,
+				        Replacer.ReplaceValue,
+				        {"pct_difference_high"}
+				    ),
+				
+				    Typed = Table.TransformColumnTypes(
+				        Cleaned,
+				        {
+				            {"outcome", type text},
+				            {"benchmark_version", type text},
+				            {"area", type text},
+				            {"grouping_type", type text},
+				            {"crash_group", type text},
+				            {"waymo_count", Int64.Type},
+				            {"waymo_per_million_miles", type number},
+				            {"benchmark_per_million_miles", type number},
+				            {"pct_difference", type number},
+				            {"pct_difference_low", type number},
+				            {"pct_difference_high", type number}
+				        }
+				    )
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,47 @@
+table test_results
+	lineageTag: b128bf4b-0c91-4b40-903d-663a18729dc7
+
+	column result
+		dataType: string
+		lineageTag: 6d0b4a12-ad12-41ab-b6a9-d226d506a721
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	column test
+		dataType: string
+		lineageTag: f3f59ded-d4b1-488b-b539-b078527bb99b
+		summarizeBy: none
+		sourceColumn: test
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: d5f235f3-5999-4f42-9a07-7f521b21481f
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition test_results = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("test_results.csv"),
+				    Typed = Table.TransformColumnTypes(
+				        Source,
+				        {
+				            {"result", type text},
+				            {"test", type text},
+				            {"detail", type text}
+				        }
+				    )
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

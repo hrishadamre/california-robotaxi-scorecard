@@ -1,0 +1,21 @@
+expression DataFolder = "C:\Users\Rounak\Desktop\Hrishad\Github\california-robotaxi-scorecard\data\model\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 279b052b-6923-4e40-844e-1fe5baea7a58
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression fnLoadCsv =
+		(relativePath as text) as table =>
+		let
+		    Source   = Csv.Document(File.Contents(DataFolder & relativePath),
+		                 [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		    Promoted
+	lineageTag: 0dc9d7c8-c52d-4496-b4e2-9d94b519f92a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

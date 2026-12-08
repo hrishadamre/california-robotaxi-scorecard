@@ -1,0 +1,40 @@
+table DimCounty
+	lineageTag: 57057453-67d4-43af-bb93-ead1ce5cddcb
+
+	column county_fips
+		dataType: string
+		lineageTag: e3f41f1e-bc6d-41c8-91fb-ebe9973d7aaa
+		summarizeBy: none
+		sourceColumn: county_fips
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_name
+		dataType: string
+		lineageTag: 67a8ac6d-3f1b-4c9f-a43e-c565ff6cf339
+		summarizeBy: none
+		sourceColumn: county_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 47c51978-39fd-4911-a831-df7953dcd9d3
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCounty = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("dim_county.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {{"county_fips", type text}, {"county_name", type text}, {"region", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,74 @@
+table DimQuarter
+	lineageTag: 6f71f7df-3c55-436d-a899-f9cc4c3155eb
+
+	column QuarterKey
+		dataType: string
+		lineageTag: 4e46e002-1b98-4f80-abed-8baa5e28ae0d
+		summarizeBy: none
+		sourceColumn: QuarterKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterIndex
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c830128-180c-4ff1-a644-cb1cc4a25ae1
+		summarizeBy: sum
+		sourceColumn: QuarterIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterLabel
+		dataType: string
+		lineageTag: 7559fd31-501d-42ec-8f34-d981e0fdafe5
+		summarizeBy: none
+		sourceColumn: QuarterLabel
+		sortByColumn: QuarterIndex
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coverage
+		dataType: string
+		lineageTag: 193d14ce-e4a5-4afd-a4a9-9c21c404cb39
+		summarizeBy: none
+		sourceColumn: Coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Display Label' =
+			
+			DimQuarter[QuarterLabel]
+			    & IF (
+			        DimQuarter[Coverage] = "December only",
+			        "*",
+			        ""
+			    )
+		lineageTag: b345ecc0-45d4-40fe-91dd-6cc27450c3d6
+		summarizeBy: none
+		sortByColumn: QuarterIndex
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimQuarter = m
+		mode: import
+		source =
+				let
+				    Keys  = List.Distinct(List.Combine({fact_service_month[quarter], fact_incident_q[quarter],
+				              fact_trip_outcome_q[quarter], fact_pilot_metrics_q[quarter]})),
+				    T     = Table.FromList(List.Sort(Keys), Splitter.SplitByNothing(), {"QuarterKey"}),
+				    Typed = Table.TransformColumnTypes(T, {{"QuarterKey", type text}}),
+				    Idx   = Table.AddColumn(Typed, "QuarterIndex",
+				              each Number.FromText(Text.Start([QuarterKey], 4)) * 4 + Number.FromText(Text.End([QuarterKey], 1)), Int64.Type),
+				    Label = Table.AddColumn(Idx, "QuarterLabel", each Text.Start([QuarterKey], 4) & " " & Text.End([QuarterKey], 2), type text),
+				    Cov   = Table.AddColumn(Label, "Coverage", each if [QuarterKey] = "2024Q4" then "December only" else "Full quarter", type text)
+				in
+				    Cov
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

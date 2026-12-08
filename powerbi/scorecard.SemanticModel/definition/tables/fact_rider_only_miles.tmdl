@@ -1,0 +1,34 @@
+table fact_rider_only_miles
+	lineageTag: 06f5e81e-27e1-4607-8508-d94b98028674
+
+	column area
+		dataType: string
+		lineageTag: bf6f5bb6-de72-4c63-92bc-3da4fde484fe
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	column rider_only_miles_millions
+		dataType: double
+		lineageTag: 4e07de20-80b6-4781-83f9-7613af2bad57
+		summarizeBy: sum
+		sourceColumn: rider_only_miles_millions
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_rider_only_miles = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadCsv("fact_rider_only_miles.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {{"area", type text}, {"rider_only_miles_millions", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
