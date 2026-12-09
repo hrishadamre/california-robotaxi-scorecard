@@ -6,7 +6,7 @@ exposures:
     type: dashboard
     maturity: low
     description: >
-      Power BI report on California robotaxi service and safety. Status: in progress.
+      Power BI report on California robotaxi service and safety. Status: completed.
       Reads the fact tables as CSV files.
     owner:
       name: Hrishad Amre

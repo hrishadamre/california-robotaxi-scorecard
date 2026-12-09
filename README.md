@@ -10,7 +10,7 @@ This project explores that question through publicly available data on robotaxi 
 **Reporting period:** December 2024 – June 2026
 
 [![Explore Dashboards](https://img.shields.io/badge/Explore%20Dashboards-008C95?style=for-the-badge)](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/)
-[![View Report](https://img.shields.io/badge/View%20Full%20Report-334155?style=for-the-badge)](docs/Power%20BI/California_Robotaxi_Scorecard.pdf)
+[![View Report](https://img.shields.io/badge/View%20Full%20Report-334155?style=for-the-badge)](docs/reports/California_Robotaxi_Scorecard.pdf)
 [![Download Power BI](https://img.shields.io/badge/Download%20Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/latest)
 
 ---
@@ -156,7 +156,7 @@ Missing or redacted information is not treated as zero or inferred.
 | Resource | Access |
 | :--- | :--- |
 | Dashboard showcase — no login required | [Explore dashboards](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) |
-| Complete six-page report | [View PDF](docs/Power%20BI/California_Robotaxi_Scorecard.pdf) |
+| Complete six-page report | [View PDF](docs/reports/California_Robotaxi_Scorecard.pdf) |
 | Interactive Power BI report | [Download PBIX](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/latest) |
 | Power BI project files | [Browse source](powerbi/) |
 | Technical documentation and data lineage | [Explore dbt documentation](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/) |
