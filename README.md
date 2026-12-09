@@ -173,6 +173,4 @@ The online showcase provides static dashboard previews. Download the PBIX to exp
 
 ---
 
-**Hrishad Amre**
-
-Independent analysis of publicly available autonomous vehicle data. Not affiliated with Waymo, CPUC or California DMV.
+_Independent analysis of publicly available autonomous vehicle data. Not affiliated with Waymo, CPUC or California DMV._
