@@ -1,109 +1,178 @@
-# Autonomy in California: from testing to paid rides
 
-A data project on how robotaxis moved from permitted testing to paid, driverless service in California, built from public regulator and company data.
+# California Robotaxi Scorecard
 
-**Status:** Python and dbt pipeline and six-page Power BI report built. The pipeline reports 30 passing tests, 3 documented warnings and no failures; 12 live DAX safety regression checks passed.
+### From testing to millions of paid rides — how is autonomous mobility actually performing?
 
-## Explore the report
+Robotaxis are no longer just an experiment. With millions of paid driverless trips completed, the interesting question is not simply whether autonomous vehicles can operate, but whether they can operate reliably, efficiently and at scale.
 
-[**View dashboard showcase**](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) · [**Read the six-page PDF**](docs/Power%20BI/California_Robotaxi_Scorecard.pdf) · [**Power BI downloads / Releases**](https://github.com/hrishadamre/california-robotaxi-scorecard/releases)
+This project explores that question through publicly available data on robotaxi operations, service performance, safety and California's autonomous vehicle permit landscape.
 
-![Overview dashboard](docs/dashboard/overview.png)
+**Reporting period:** December 2024 – June 2026
 
-The showcase and PDF are static, accessible without a Power BI account. For interactive analysis use Power BI Desktop on Windows with the PBIP project or a PBIX from Releases if available.
+[![Explore Dashboards](https://img.shields.io/badge/Explore%20Dashboards-008C95?style=for-the-badge)](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/)
+[![View Report](https://img.shields.io/badge/View%20Full%20Report-334155?style=for-the-badge)](docs/Power%20BI/California_Robotaxi_Scorecard.pdf)
+[![Download Power BI](https://img.shields.io/badge/Download%20Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/latest)
 
-| Dashboard | Preview |
-|---|---|
-| Overview | [View](docs/dashboard/overview.png) |
-| Service | [View](docs/dashboard/service.png) |
-| Safety | [View](docs/dashboard/safety.png) |
-| Human benchmark | [View](docs/dashboard/human-benchmark.png) |
-| Permit landscape | [View](docs/dashboard/permit-ladder.png) |
-| Methods | [View](docs/dashboard/methods.png) |
+---
 
-## The question
-As robotaxi service scales in California, are safety and service quality keeping up? The scorecard follows one company (Waymo) from DMV permits through CPUC quarterly service reports to safety outcomes.
+## The big picture
 
-## Key findings (Dec 2024 to Jun 2026)
-- Paid, driverless trips grew from **1.82 million** (2025 Q1) to **4.22 million** (2026 Q2), about **2.3x** in five quarters.
-- Reported collision rates ranged from **6.24 to 7.60 per 100,000 completed trips** across six quarters with incident coverage. Exact 95% Poisson intervals quantify uncertainty; overlapping intervals do not establish equivalent risk. December 2024 is excluded from these rates.
-- About **95%** of ride requests ended in a completed trip, and that held as volume more than doubled.
-- Federal crash reports for California drop from **70 (May 2025) to 33 (June 2025)** while trips kept rising. A federal reporting rule changed on June 16, 2025, which limits direct comparisons; the observed decline alone is not evidence of safer driving. The report compares rates per trip and marks the break.
+| **19.15M** | **2.3×** | **95.2%** | **7.07** |
+| :---: | :---: | :---: | :---: |
+| Completed trips | Quarterly trip growth | Overall trip fulfilment | Reported collisions per 100K trips |
+
+Six analytical dashboards explore how robotaxi services are scaling, how efficiently they operate and what the available data tells us about safety.
+
+---
+
+## What does the data tell us?
+
+### 01 — Robotaxi adoption is picking up speed
+
+![Robotaxi growth overview](docs/dashboard/overview.png)
+
+Quarterly completed trips grew from **1.82 million in Q1 2025 to 4.22 million in Q2 2026** — more than doubling over five quarters.
+
+Across the reporting period, 95.2% of trip requests were fulfilled.
+
+**Why it matters:** Growing trip volumes alongside relatively consistent fulfilment suggest that the service has been able to accommodate substantially higher trip demand.
+
+---
+
+### 02 — More miles with riders, less time sitting idle
+
+![Service performance](docs/dashboard/service.png)
+
+Growth is only part of the story. How efficiently vehicles are being used is equally important.
+
+| Operational metric | Q1 2025 | Q2 2026 |
+| :--- | ---: | ---: |
+| Rider-mile share | 50.1% | **58.9%** |
+| Idle minutes per trip | 27.7 | **16.6** |
+| Distinct service-area census tracts | 1,496 | **1,796** |
+| Trip fulfilment | 95.9% | **95.0%** |
+
+Vehicles recorded a higher share of miles with riders and fewer idle minutes per completed trip, while fulfilment remained close to 95%.
+
+**Why it matters:** Vehicle utilization and service reliability are useful indicators to monitor as robotaxi networks expand. They help assess operational efficiency beyond trip growth alone.
+
+---
+
+### 03 — More trips, but what about safety?
+
+![Safety performance](docs/dashboard/safety.png)
+
+Across the six quarters with available CPUC incident coverage:
+
+- **1,316** reported collisions
+- **99** reported injury collisions
+- **7.07** reported collisions per 100,000 completed trips
+- **0.53** reported injury collisions per 100,000 completed trips
+
+Observed quarterly collision rates ranged from **6.24 to 7.60 per 100,000 trips**, despite substantial growth in completed trips.
+
+**Why it matters:** Collision rates provide more context than collision counts alone when trip volumes are changing. Confidence intervals are included to communicate uncertainty rather than overstate quarter-to-quarter differences.
+
+---
+
+### 04 — How does Waymo compare with human drivers?
+
+![Human-driver benchmark](docs/dashboard/human-benchmark.png)
+
+Waymo's published benchmark for injury-reported crashes across its combined operating locations shows:
+
+| Waymo | Human-driver benchmark |
+| :---: | :---: |
+| **0.67** | **3.14** |
+| Crashes per million miles | Crashes per million miles |
+
+The published comparison indicates a **78.5% lower crash rate**, with a confidence interval of 74.6%–81.9%.
+
+This is a specific, company-published benchmark comparison, not a universal conclusion about autonomous vehicle safety.
+
+---
+
+### 05 — Testing is one thing. Deployment is another.
+
+![California permit landscape](docs/dashboard/permit-ladder.png)
+
+| Permit category | Companies listed |
+| :--- | ---: |
+| Testing with a driver | **25** |
+| Driverless testing | **6** |
+| Deployment | **3** |
+
+California's permit reference lists show fewer deployment permit holders than testing permit holders.
+
+**Why it matters:** Regulatory authorization is an important part of understanding autonomous vehicle commercialization. Testing permits, deployment permits and actual paid passenger operations represent different things.
+
+Permit categories can overlap and the reference lists have different update dates.
+
+---
+
+## What should businesses pay attention to?
+
+| Business question | What to monitor |
+| :--- | :--- |
+| Can the service scale reliably? | Trip growth alongside fulfilment rates. |
+| Are vehicles being used efficiently? | Rider-mile share and idle minutes per trip. |
+| How is safety changing as operations grow? | Exposure-adjusted collision and injury rates, with uncertainty. |
+| Where does commercial expansion stand? | Regulatory authorization, service-area coverage and actual operating activity. |
+
+These indicators provide a starting point for evaluating robotaxi performance without relying on trip volumes or isolated safety statistics alone.
+
+---
+
+## Behind the numbers
+
+![Data pipeline and validation](docs/dashboard/methods.png)
+
+The analysis brings together hundreds of public source files into a consistent reporting framework.
+
+| Source files | Raw data | Data models | Validation |
+| :---: | :---: | :---: | :---: |
+| **362** | **~8 GB** | **20** | **33 dbt tests** |
+
+The validation suite recorded **30 passes, 3 documented warnings and zero failures**. An additional 12 Power BI safety regression checks passed.
+
+Built using Python, SQL, DuckDB, dbt and Power BI.
+
+[Explore the technical data model and lineage →](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/)
+
+---
+
+## A few things worth knowing
+
+- December 2024 represents a partial quarter and lacks CPUC incident coverage. It is excluded from collision-rate calculations.
+- Federal crash reporting requirements changed on June 16, 2025, limiting direct comparisons across the change.
+- Waymo's human-driver benchmarks use mileage-based rates, which are not directly comparable with CPUC trip-based rates.
+
+Missing or redacted information is not treated as zero or inferred.
+
+---
+
+## Explore the project
+
+| Resource | Access |
+| :--- | :--- |
+| Dashboard showcase — no login required | [Explore dashboards](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) |
+| Complete six-page report | [View PDF](docs/Power%20BI/California_Robotaxi_Scorecard.pdf) |
+| Interactive Power BI report | [Download PBIX](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/latest) |
+| Power BI project files | [Browse source](powerbi/) |
+| Technical documentation and data lineage | [Explore dbt documentation](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/) |
+
+The online showcase provides static dashboard previews. Download the PBIX to explore the interactive report in Power BI Desktop on Windows.
+
+---
 
 ## Data sources
-| Source | What it provides |
-|---|---|
-| CPUC autonomous vehicle quarterly data reports (13 quarterly zips) | Trips, miles, incidents, complaints, service area by tract |
-| California DMV autonomous vehicle permit holders | Permit stage by company |
-| Waymo Safety Impact hub | Federal crash reports and human-benchmark comparisons |
 
-## How the data is built
-Python extracts and loads; dbt (Core + DuckDB) cleans, builds and tests.
+- [California Public Utilities Commission](https://www.cpuc.ca.gov/)
+- [California Department of Motor Vehicles](https://www.dmv.ca.gov/)
+- [Waymo Safety Impact Hub](https://waymo.com/safety/impact/)
 
-```
-raw zips (362 files, ~8 GB)
-  -> 01 extract + manifest (lineage, file-type detection)
-  -> 02 parse legacy pilot workbooks
-  -> 03a land raw tables in DuckDB (as text)
-  -> dbt: staging views -> 9 fact tables + county dimension -> 33 tests
-  -> export to data/model/*.csv (~11 MB)  -> Power BI (star schema, DAX)
-```
+---
 
-![dbt lineage](docs/dbt_lineage.png)
+**Hrishad Amre**
 
-[Browse the dbt docs](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/)
-
-| Layer | Tool | What it does |
-|---|---|---|
-| Extract and parse | Python | Unzips the quarterly files and parses the pilot-era workbooks |
-| Land | Python | Loads every raw file as text, tolerant of column-name changes |
-| Clean | dbt staging views | Row-level cleaning, number and flag parsing |
-| Model | dbt marts | 9 fact tables and a county dimension |
-| Test | dbt | 33 tests: 30 pass, 3 warn, 0 fail |
-| Export | Python | Writes the marts to `data/model/*.csv` |
-
-Things worth knowing:
-- **Schema drift** across quarters is handled by a column resolver, and a legacy "one row per requirement" layout is unpivoted so no quarter is dropped.
-- **A disguised file:** one trips file with a `.csv` extension is actually an Excel workbook. The pipeline reads file signatures, not extensions.
-- **Grain:** a row is a reported event, and collisions are counted from the Y flags, never from row counts. Every fact table also has a grain test.
-- **Data quality:** 33 dbt tests, **30 PASS, 3 WARN, 0 FAIL**. WARN means a documented, explainable source gap: the two CPUC collision sources differ by a few records in 8 quarters, one deployment quarter has no incident file, and a few unfulfilled requests have no stated reason. Results are exported to `data/model/test_results.csv`.
-- **Migration check:** the project started as a Python-only pipeline (43 checks: 33 pass, 10 warn). After the move to dbt, a parity check compared every table with the original in both directions, and all 9 fact tables match. The 10 old warnings correspond to the same 3 source gaps. See [docs/MIGRATION.md](docs/MIGRATION.md).
-- **Redactions** are reported as redacted and never inferred.
-
-## What is deliberately excluded
-Assault and harassment complaint fields, street addresses and ZIP codes in the federal crash file, and any policy opinion. The project describes a measurement change; it does not judge it.
-
-## Repository layout
-```
-pipeline/     extract, parse, land, export, parity check and run_all.py
-dbt/          staging views, marts, macros, tests, exposure
-data/
-  reference/  DMV permits, county list
-  model/      the model tables Power BI reads (committed on purpose)
-  raw/        CPUC zips (not committed)
-docs/         dbt lineage image, migration notes
-powerbi/      Power BI Project (PBIP), report and semantic model
-```
-
-## Run it
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python3.12 -m venv .venv-dbt
-.venv-dbt/bin/pip install "dbt-core==1.12.7" "dbt-duckdb==1.11.1"
-python pipeline/run_all.py                  # dbt engine (default)
-python pipeline/run_all.py --engine both    # original Python version + dbt + parity check
-```
-Requires the DuckDB command-line tool and the raw CPUC zips in `data/raw/` (see `pipeline/common.py`). dbt needs Python 3.12.
-
-## Open and refresh Power BI
-1. Clone this repository on Windows and open `powerbi/scorecard.pbip` in Power BI Desktop.
-2. In Home → Transform data → Manage parameters, set `DataFolder` to the absolute path of your local `data/model/` directory, including the trailing backslash.
-3. Close & Apply, then Refresh. Keep `data/reference/` alongside `data/model/`.
-4. Alternatively, open the downloadable PBIX from Releases, if available. Its imported data can be explored offline; refresh requires the same path configuration.
-
-Six report pages are complete: Overview, Service, Safety, Human benchmark, Permit ladder and Methods. A hidden Validation page supports internal checks. The saved DAX safety regression query provides 12 checks; these passed in the live model during development.
-
-
-## Limitations
-Reconciliation tests show the processing is internally consistent, not that the source filings are correct. Trip timestamps, locations and miles are redacted in the public files.
+Independent analysis of publicly available autonomous vehicle data. Not affiliated with Waymo, CPUC or California DMV.
