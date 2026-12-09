@@ -1,72 +1,126 @@
-# Technical reference — California Robotaxi Scorecard
 
-[Business case study](README.md) · [Dashboard showcase](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) · [dbt documentation](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/)
+# Technical Reference | California Robotaxi Scorecard
 
-## Architecture
+[Project overview](README.md) · [Dashboard showcase](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) · [dbt documentation](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/)
 
-Python extracts and parses public files, lands raw tables in DuckDB, and exports dbt marts as CSVs for Power BI. The dbt layer contains 10 staging models and 10 mart models (nine fact tables and a county dimension). DMV permit data is also read directly from the reference CSV by Power BI.
+## 1. Architecture
+
+A reproducible data pipeline that transforms public autonomous vehicle records into validated analytical datasets for Power BI.
 
 ```mermaid
 flowchart LR
-    A[Public source files] --> B[Python extraction and parsing]
-    B --> C[DuckDB raw tables]
-    C --> D[dbt staging and marts]
+    A[Public source files] --> B[Python]
+    B --> C[DuckDB]
+    C --> D[dbt]
     D --> E[Model CSVs]
-    E --> F[Power BI report]
-    G[DMV permit reference CSV] --> F
+    E --> F[Power BI]
+    G[DMV reference data] --> F
+
+    style A fill:#E2E8F0,color:#1E293B
+    style B fill:#3776AB,color:#FFFFFF
+    style C fill:#FFF000,color:#222222
+    style D fill:#FF694B,color:#FFFFFF
+    style E fill:#D1FAE5,color:#065F46
+    style F fill:#F2C811,color:#222222
+    style G fill:#E2E8F0,color:#1E293B
 ```
 
-![dbt transformation lineage](docs/dbt_lineage.png)
+| **362** | **~8 GB** | **20** | **9** |
+| :---: | :---: | :---: | :---: |
+| CPUC source files | Raw data | dbt models | Fact tables |
 
-The lineage screenshot represents the dbt transformation graph, not every external input to Power BI.
+### Technology stack
 
-## Repository guide
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-334155?style=flat-square)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 
-| Path | Purpose |
-|---|---|
-| `pipeline/` | Extraction, parsing, landing, export, orchestration and original Python SQL implementation |
-| `dbt/` | Transformation models, macros, tests and report exposure |
-| `data/model/` | Exported analytical CSVs and dbt test results |
-| `data/reference/` | County and DMV permit reference files |
-| `powerbi/` | Version-controlled PBIP, report and semantic model definitions |
-| `docs/reports/` | Six-page PDF report |
-| `docs/dashboard/` | Dashboard preview images |
-| `docs/showcase/` | Public presentation website |
-| `docs/dbt/` | Published dbt documentation |
-| `docs/MIGRATION.md` | Migration and parity verification notes |
+Python handles extraction and parsing, DuckDB provides analytical storage, dbt manages transformations and testing, and Power BI delivers the reporting layer.
 
-The standalone PBIX is distributed via [GitHub Releases](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/latest). Raw source archives, intermediate data, local environments and Power BI caches are not intended for version control.
+---
 
-## Open the Power BI report
+## 2. Data modeling
 
-For viewing, download the PBIX from Releases and open it in Power BI Desktop on Windows. Imported data is included. To refresh or develop the PBIP project, clone the repository, open `powerbi/scorecard.pbip`, and use **Home → Transform data → Manage Parameters** to set `DataFolder` to the absolute path of the local `data/model/` directory, including its trailing directory separator. Keep `data/reference/` as a sibling of `data/model/`; the permit query uses the relative path `..\reference\dmv_permits.csv`. Apply changes and refresh. No pipeline rebuild is necessary to use the committed CSVs.
+The transformation layer consists of **10 staging models and 10 mart models**, including nine fact tables and a county dimension.
 
-## Rebuild the analytical data (optional)
+[![dbt transformation lineage](docs/dbt_lineage.png)](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/)
 
-This requires the original public datasets, not just the committed model CSVs. Python 3.10+ is used for extraction; the documented dbt environment uses Python 3.12. Install the DuckDB CLI separately (on macOS, `brew install duckdb`).
+[Explore interactive dbt lineage and model documentation →](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/)
 
-From the repository root:
+| Analytical area | Fact table |
+| :--- | :--- |
+| Service performance | `fact_service_month` |
+| Trip outcomes | `fact_trip_outcome_q` |
+| Reported incidents | `fact_incident_q` |
+| Census-tract reporting | `fact_tract_q` |
+| Service-area coverage | `fact_service_area_m` |
+| Pilot operations | `fact_pilot_metrics_q` |
+| Federal crash reports | `fact_federal_crash_m` |
+| Human-driver benchmarks | `fact_benchmark` |
+| Rider-only mileage | `fact_rider_only_miles` |
+
+DMV permit reference data is imported separately into Power BI.
+
+---
+
+## 3. Data quality
+
+| Total tests | Passed | Warnings | Failed |
+| :---: | :---: | :---: | :---: |
+| **33** | **30** | **3** | **0** |
+
+[![Data validation and methodology](docs/dashboard/methods.png)](docs/dashboard/methods.png)
+
+Additional validation:
+
+- **12/12** Power BI safety regression checks passed.
+- Migration parity checks matched all nine analytical fact tables.
+- Three warning tests document collision-source discrepancies, missing incident coverage and missing unfulfilled-trip reasons.
+
+[View test results](data/model/test_results.csv) · [Migration and parity checks](docs/MIGRATION.md)
+
+Passing validation does not guarantee error-free source data.
+
+---
+
+## 4. Reproduce the project
+
+### Environment setup
+
+Install Python, Python 3.12 for the dbt environment, and the DuckDB command-line tool.
 
 ```bash
+# macOS: install DuckDB CLI
+brew install duckdb
+
+# Python extraction environment
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
+
+# Separate dbt environment
 python3.12 -m venv .venv-dbt
 .venv-dbt/bin/pip install -r requirements-dbt.txt
 ```
 
-Place the original quarterly ZIP files and Waymo CSVs in the layout expected by `pipeline/common.py`, `step01_extract_and_manifest.py` and `step03a_land_raw.py`:
+### Source data
+
+Place the original source archives under:
 
 ```text
 data/raw/Datasets/
-  CPUC Deployment Data/   # quarterly ZIPs
-  CPUC Pilot Data/        # quarterly ZIPs
-  Waymo Safety Data/      # CSV1*.csv, CSV2*.csv, CSV3*.csv
+├── CPUC Deployment Data/
+├── CPUC Pilot Data/
+└── Waymo Safety Data/
 ```
 
-The committed reference files remain under `data/reference/`. Source entry points are listed in the main README. The raw archive is not included; equivalent newer downloads are not guaranteed to reproduce this historical snapshot exactly.
+The original raw datasets are not included in this repository.
 
-Check that `dbt/profiles.yml` exists. If absent, create it with the local, credential-free configuration used by the archived project:
+### dbt configuration
+
+If a local `dbt/profiles.yml` is not available, create one:
 
 ```yaml
 robotaxi:
@@ -78,30 +132,79 @@ robotaxi:
       threads: 1
 ```
 
-If dbt does not discover that profile, set `DBT_PROFILES_DIR` to the absolute `dbt/` directory before running the pipeline. The orchestrator executes dbt from that directory. Set `DUCKDB` to the executable path if the DuckDB CLI is not on PATH; set `DBT` to override the dbt executable if needed.
+### Run the pipeline
+
+From the repository root:
 
 ```bash
 export DBT_PROFILES_DIR="$PWD/dbt"
-python pipeline/run_all.py                # default dbt engine
-# Optional alternatives:
-# python pipeline/run_all.py --engine python
-# python pipeline/run_all.py --engine both
-# python pipeline/run_all.py --from-landing
+export DBT="$PWD/.venv-dbt/bin/dbt"
+
+python pipeline/run_all.py
 ```
 
-`--engine both` runs the original Python implementation, dbt and the parity check. `--from-landing` skips extraction and pilot parsing; existing staging inputs are required. See [pipeline documentation](pipeline/README.md) and [migration notes](docs/MIGRATION.md).
+The default engine uses dbt. Final analytical datasets are exported to `data/model/`.
 
-## Data quality and methodological choices
+[Pipeline scripts and execution options →](pipeline/README.md)
 
-- Schema drift is handled through column resolution and legacy pilot-workbook parsing. File signatures are used to identify a mislabeled Excel workbook.
-- Collisions are counted from reported flags rather than raw event-row counts. Fact-table grain checks guard against duplicate analytical keys.
-- dbt validation: 33 tests, 30 passes, 3 warnings, 0 failures. Results are exported to `data/model/test_results.csv`.
-- The three warning tests concern collision-source disagreements, missing incident coverage for a deployment quarter, and missing reasons for some unfulfilled requests. See the CSV for the affected-row counts.
-- Migration parity checks matched all nine fact tables against the original Python implementation. The original 43-check suite is distinct from the 33-test dbt suite.
-- Twelve Power BI safety regression checks passed in the documented execution. This does not establish correctness for every possible filter state.
-- December 2024 is a partial quarter with missing CPUC incident coverage. Its trips are excluded from the safety-rate denominator. Missing coverage is not a zero-collision observation.
-- CPUC collision rates use exact 95% Poisson confidence intervals. Overlapping intervals do not establish equivalent risk. Federal reporting changed June 16, 2025, limiting comparisons across the change.
-- Waymo's published mileage-based human benchmarks are not directly comparable with CPUC trip-based rates. DMV permit categories overlap and source lists have different update dates.
-- Redacted information is not inferred. Assault/harassment complaint fields and street addresses and ZIP codes from federal crash records are deliberately excluded from the analytical outputs.
+---
 
-Validation supports internal consistency, not independent certification of source filings. The public website is a static report gallery; interactive filters are available in the downloadable Power BI file.
+## 5. Power BI
+
+| Resource | Access |
+| :--- | :--- |
+| Public dashboard gallery | [Explore dashboards](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) |
+| Complete report | [View PDF](docs/reports/California_Robotaxi_Scorecard.pdf) |
+| Standalone interactive report | [Download PBIX](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/download/v1.0.0/California_Robotaxi_Scorecard.pbix) |
+| Editable Power BI project | [Browse PBIP files](powerbi/) |
+
+The PBIX includes imported analytical data and can be opened directly in Power BI Desktop on Windows.
+
+**To refresh the source project:**
+
+1. Open `powerbi/scorecard.pbip`.
+2. Navigate to **Transform data → Manage Parameters**.
+3. Set `DataFolder` to your local `data/model/` directory, including the trailing separator.
+4. Apply changes and refresh.
+
+A full pipeline rebuild is not required to explore the existing report.
+
+---
+
+## 6. Repository structure
+
+```text
+california-robotaxi-scorecard/
+├── README.md                  # Business findings
+├── TECHNICAL.md               # Technical reference
+├── requirements.txt           # Python dependencies
+├── requirements-dbt.txt       # dbt dependencies
+│
+├── data/
+│   ├── model/                 # Analytical CSVs
+│   └── reference/             # Supporting datasets
+│
+├── pipeline/                  # Extraction and orchestration
+├── dbt/                       # SQL models and tests
+├── powerbi/                   # PBIP source project
+│
+└── docs/
+    ├── reports/               # PDF report
+    ├── dashboard/             # Dashboard images
+    ├── showcase/              # Public showcase website
+    ├── dbt/                   # Published dbt documentation
+    ├── dbt_lineage.png
+    └── MIGRATION.md
+```
+
+### Analytical limitations
+
+- December 2024 lacks CPUC incident coverage and is excluded from collision-rate calculations.
+- CPUC safety rates use exact 95% Poisson confidence intervals.
+- Federal reporting changes limit comparisons across June 16, 2025.
+- Mileage-based human benchmarks and trip-based collision rates are not directly comparable.
+- Redacted information is not inferred; undefined estimates remain blank.
+
+---
+
+Independent portfolio analysis by **Hrishad Amre**.
