@@ -50,8 +50,8 @@ Design choices worth knowing:
 
 The first version built the tables with Python-run SQL and a hand-written test file. It worked but had no lineage view, no model documentation and no standard way to test. I moved the transformations to dbt Core with DuckDB and kept the original for comparison.
 
-- **How it was verified:** `pipeline/parity_check.py` compares every v2 table with its v1 twin in both directions (`EXCEPT`). All nine fact tables matched with zero rows on either side. The CSVs hold the same rows; only the order differs (deterministic `ORDER BY ALL`).
-- **Test counts:** v1 reported 43 checks because some were counted per quarter or table. The dbt count (33) is not a like-for-like comparison.
+- **How it was verified:** `pipeline/parity_check.py` compares every dbt table with its original Python-built twin in both directions (`EXCEPT`). All nine fact tables matched with zero rows on either side. The CSVs hold the same rows; only the order differs (deterministic `ORDER BY ALL`).
+- **Test counts:** the original SQL tests reported 43 checks because some were counted per quarter or table. The dbt count (33) is not a like-for-like comparison.
 - **Lessons:** keep empty-coverage quarters visible, land raw values as text before casting, and prove a refactor is equivalent rather than relying on passing tests alone.
 - **Legacy scripts:** `step03_build_model_tables.py` and `step04_tests.sql` are the original implementation, kept for the parity check. `test_results.csv` now comes from the dbt run.
 
@@ -99,7 +99,7 @@ TECHNICAL.md         this file
 data/model/          analytical CSVs (committed so Power BI can refresh without the 8 GB raw data)
 data/reference/      county and DMV permit reference data
 pipeline/            step01 extract, step02 parse pilot workbooks, step03a land raw data,
-                     export_marts, parity_check, run_all (step03 + step04 = original v1)
+                     export_marts, parity_check, run_all (step03 + step04 = original Python SQL build and tests)
 dbt/                 staging and mart models, tests, macros, exposure
 powerbi/             PBIP source project and saved DAX queries
 docs/                PDF report, dashboard images, showcase site, dbt docs, lineage image
