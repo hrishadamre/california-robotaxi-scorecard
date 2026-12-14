@@ -133,9 +133,7 @@ The analysis is supported by **33 dbt validation tests — 30 passes, 3 document
 
 Built with Python, SQL, DuckDB, dbt, Power Query, DAX and Power BI.
 
-[Technical documentation and reproduction guide →](TECHNICAL.md)
-
-[Explore the dbt data model and lineage →](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/)
+[Technical reference and how to reproduce it →](TECHNICAL.md)
 
 ---
 
@@ -150,18 +148,9 @@ Built with Python, SQL, DuckDB, dbt, Power Query, DAX and Power BI.
 
 ## Explore the project
 
-| Resource | Access |
-| :--- | :--- |
-| Public dashboard showcase | [Explore dashboards](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) |
-| Complete six-page report | [View PDF](docs/reports/California_Robotaxi_Scorecard.pdf) |
-| Interactive Power BI report | [Download PBIX](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/download/v1.0.0/California_Robotaxi_Scorecard.pbix) |
-| Power BI source project | [Browse PBIP files](powerbi/) |
-| Technical documentation | [Architecture and setup](TECHNICAL.md) |
-| Data pipeline | [Pipeline documentation](pipeline/README.md) |
-| dbt documentation | [Explore data lineage](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/) |
-| Project release | [Version 1.0](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/tag/v1.0.0) |
+[Dashboard showcase](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/) · [PDF report](docs/reports/California_Robotaxi_Scorecard.pdf) · [Power BI file (PBIX)](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/download/v1.0.0/California_Robotaxi_Scorecard.pbix) · [Power BI source](powerbi/) · [Technical reference](TECHNICAL.md) · [dbt docs](https://hrishadamre.github.io/california-robotaxi-scorecard/dbt/) · [Release v1.0](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/tag/v1.0.0)
 
-The online showcase provides static dashboard previews. Download the PBIX to explore the interactive report using Power BI Desktop on Windows.
+The online showcase shows static dashboard previews. Download the PBIX to explore the interactive report in Power BI Desktop on Windows.
 
 ---
 
