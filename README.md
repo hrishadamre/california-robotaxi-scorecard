@@ -1,17 +1,26 @@
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=160&color=0:0B1F2A,55:0F4C5C,100:0E9AA7&text=California%20Robotaxi%20Scorecard&fontColor=ffffff&fontSize=38&fontAlignY=42&desc=From%20testing%20to%20millions%20of%20paid%20rides%20%C2%B7%20How%20is%20autonomous%20mobility%20performing%3F&descAlignY=72&descSize=15" alt="California Robotaxi Scorecard" /></p>
 
-# California Robotaxi Scorecard
+<p align="center">
+  <b>Robotaxis are no longer just an experiment. With millions of paid driverless trips completed, the real question is whether they can operate reliably, efficiently and at scale.</b>
+</p>
 
-### From testing to millions of paid rides — how is autonomous mobility actually performing?
+<p align="center">
+  An independent analysis of robotaxi growth, operational efficiency, safety and California's autonomous vehicle permit landscape, built on public data.<br>
+  <sub>Reporting period: December 2024 &ndash; June 2026 (CPUC operational data)</sub>
+</p>
 
-Robotaxis are no longer just an experiment. With millions of paid driverless trips completed, the interesting question is not simply whether autonomous vehicles can operate, but whether they can operate reliably, efficiently and at scale.
+<p align="center">
+  <a href="https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/"><img src="https://img.shields.io/badge/Explore%20Dashboards-Showcase-0E7C86?style=for-the-badge&logo=googlechrome&logoColor=E6FFFA&labelColor=0B1F2A" alt="Explore the dashboards" /></a>
+  <a href="docs/reports/California_Robotaxi_Scorecard.pdf"><img src="https://img.shields.io/badge/Full%20Report-PDF-0E7C86?style=for-the-badge&logo=adobeacrobatreader&logoColor=E6FFFA&labelColor=0B1F2A" alt="Full report PDF" /></a>
+  <a href="https://github.com/hrishadamre/california-robotaxi-scorecard/releases/download/v1.0.0/California_Robotaxi_Scorecard.pbix"><img src="https://img.shields.io/badge/Download-Power%20BI%20File-0E7C86?style=for-the-badge&logo=powerbi&logoColor=E6FFFA&labelColor=0B1F2A" alt="Download the Power BI file" /></a>
+</p>
 
-This independent analysis explores robotaxi growth, operational efficiency, safety and California's autonomous vehicle permit landscape using publicly available data.
-
-**Reporting period:** December 2024 – June 2026 (CPUC operational data)
-
-[![Explore Dashboards](https://img.shields.io/badge/Explore%20Dashboards-008C95?style=for-the-badge)](https://hrishadamre.github.io/california-robotaxi-scorecard/showcase/)
-[![View Full Report](https://img.shields.io/badge/View%20Full%20Report-334155?style=for-the-badge)](docs/reports/California_Robotaxi_Scorecard.pdf)
-[![Download Power BI](https://img.shields.io/badge/Download%20Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://github.com/hrishadamre/california-robotaxi-scorecard/releases/download/v1.0.0/California_Robotaxi_Scorecard.pbix)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-Extraction-0F4C5C?style=flat-square&logo=python&logoColor=FFFFFF&labelColor=0B1F2A" alt="Python" />
+  <img src="https://img.shields.io/badge/DuckDB-Analytics%20Database-0F4C5C?style=flat-square&logo=duckdb&logoColor=FFFFFF&labelColor=0B1F2A" alt="DuckDB" />
+  <img src="https://img.shields.io/badge/dbt-Models%20%26%20Tests-0F4C5C?style=flat-square&logo=dbt&logoColor=FFFFFF&labelColor=0B1F2A" alt="dbt" />
+  <img src="https://img.shields.io/badge/Power%20BI-DAX%20%26%20Power%20Query-0F4C5C?style=flat-square&logo=powerbi&logoColor=FFFFFF&labelColor=0B1F2A" alt="Power BI" />
+</p>
 
 ---
 
