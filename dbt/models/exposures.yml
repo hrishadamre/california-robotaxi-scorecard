@@ -2,9 +2,9 @@ version: 2
 
 exposures:
   - name: powerbi_scorecard
-    label: Autonomy in California scorecard (Power BI)
+    label: California Robotaxi Scorecard (Power BI)
     type: dashboard
-    maturity: low
+    maturity: high
     description: >
       Power BI report on California robotaxi service and safety. Status: completed.
       Reads the fact tables as CSV files.

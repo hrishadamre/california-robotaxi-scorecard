@@ -1,4 +1,4 @@
-"""Shared paths and helpers for the Autonomy in California pipeline.
+"""Shared paths and helpers for the California Robotaxi Scorecard pipeline.
 
 Folder layout (relative to the repo root):
   data/raw/Datasets/...        the folder you unzipped from Datasets.zip (never edited)
