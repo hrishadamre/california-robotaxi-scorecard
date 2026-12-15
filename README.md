@@ -15,13 +15,6 @@
   <a href="https://github.com/hrishadamre/california-robotaxi-scorecard/releases/download/v1.0.0/California_Robotaxi_Scorecard.pbix"><img src="https://img.shields.io/badge/Download-Power%20BI%20File-0E7C86?style=for-the-badge&logo=powerbi&logoColor=E6FFFA&labelColor=0B1F2A" alt="Download the Power BI file" /></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-Extraction-0F4C5C?style=flat-square&logo=python&logoColor=FFFFFF&labelColor=0B1F2A" alt="Python" />
-  <img src="https://img.shields.io/badge/DuckDB-Analytics%20Database-0F4C5C?style=flat-square&logo=duckdb&logoColor=FFFFFF&labelColor=0B1F2A" alt="DuckDB" />
-  <img src="https://img.shields.io/badge/dbt-Models%20%26%20Tests-0F4C5C?style=flat-square&logo=dbt&logoColor=FFFFFF&labelColor=0B1F2A" alt="dbt" />
-  <img src="https://img.shields.io/badge/Power%20BI-DAX%20%26%20Power%20Query-0F4C5C?style=flat-square&logo=powerbi&logoColor=FFFFFF&labelColor=0B1F2A" alt="Power BI" />
-</p>
-
 ---
 
 ## The big picture
