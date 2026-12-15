@@ -19,10 +19,7 @@ This independent analysis explores robotaxi growth, operational efficiency, safe
 
 | **19.15M** | **2.3×** | **95.2%** | **7.07** |
 | :---: | :---: | :---: | :---: |
-| Completed trips | Quarterly trip growth¹ | Overall trip fulfilment | Reported collisions per 100K trips² |
-
-¹ Q1 2025 to Q2 2026.  
-² Calculated across quarters with available CPUC incident coverage.
+| Completed trips | Quarterly trip growth | Overall trip fulfilment | Reported collisions per 100K trips |
 
 ---
 
